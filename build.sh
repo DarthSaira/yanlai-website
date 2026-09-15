@@ -4,5 +4,5 @@ set -e
 rm -rf dist
 mkdir -p dist
 
-cp index.html styles.css design-system.css script.js dist/
+cp index.html styles.css design-system.css script.js _headers dist/
 cp -R assets dist/

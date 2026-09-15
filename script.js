@@ -40,14 +40,11 @@ if (menuButton && mainNavigation) {
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
+const revealElements = document.querySelectorAll(".reveal");
 
 if (prefersReducedMotion) {
-  document
-    .querySelectorAll(".reveal")
-    .forEach((element) => element.classList.add("is-visible"));
+  revealElements.forEach((element) => element.classList.add("is-visible"));
 } else {
-  const revealElements = document.querySelectorAll(".reveal");
-
   const observer = new IntersectionObserver(
     (entries, revealObserver) => {
       entries.forEach((entry) => {
@@ -58,15 +55,15 @@ if (prefersReducedMotion) {
       });
     },
     {
-      threshold: 0.12,
-      rootMargin: "0px 0px -8% 0px",
+      threshold: 0.05,
+      rootMargin: "0px 0px -6% 0px",
     }
   );
 
   revealElements.forEach((element) => {
     const rect = element.getBoundingClientRect();
     const alreadyVisible =
-      rect.top < window.innerHeight * 0.92 && rect.bottom > 0;
+      rect.top < window.innerHeight && rect.bottom > 0;
 
     if (alreadyVisible) {
       element.classList.add("is-visible");
@@ -76,3 +73,5 @@ if (prefersReducedMotion) {
     observer.observe(element);
   });
 }
+
+document.documentElement.classList.add("js");

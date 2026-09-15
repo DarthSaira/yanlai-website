@@ -3,14 +3,14 @@
 ========================================= */
 
 :root {
-  /* COLORES */
   --color-background: #f7f6f3;
   --color-surface: #ffffff;
   --color-surface-soft: #efede8;
   --color-surface-warm: #f0ede7;
+  --color-vision: #f3eef8;
 
   --color-text: #161518;
-  --color-text-secondary: #69666d;
+  --color-text-secondary: #5c5963;
   --color-border: #dedbe1;
 
   --color-purple: #4b258f;
@@ -20,7 +20,6 @@
 
   --header-height: 68px;
 
-  /* TIPOGRAFÍA */
   --font-primary:
     Inter,
     "Helvetica Neue",
@@ -34,51 +33,34 @@
   --font-size-md: 1.125rem;
   --font-size-lg: 1.375rem;
 
-  --font-size-heading-sm: clamp(2rem, 4vw, 3.5rem);
-  --font-size-heading-md: clamp(2.6rem, 6vw, 5.4rem);
-  --font-size-heading-lg: clamp(3.6rem, 7.5vw, 7.5rem);
+  --font-size-heading-sm: clamp(1.75rem, 3vw, 2.35rem);
+  --font-size-heading-md: clamp(2.15rem, 4.2vw, 3.6rem);
+  --font-size-heading-lg: clamp(2.6rem, 5vw, 4.4rem);
 
-  /* ESPACIADOS */
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-5: 3rem;
-  --space-6: 4rem;
+  --space-6: 4.5rem;
   --space-7: 6rem;
   --space-8: 8rem;
-  --space-9: 10rem;
 
-  /* ESTRUCTURA */
   --page-padding: clamp(1.5rem, 5vw, 5rem);
   --content-width: 1440px;
-  --text-width: 720px;
+  --text-width: 640px;
 
-  /* BORDES */
   --radius-sm: 8px;
   --radius-md: 16px;
-  --radius-lg: 28px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
 
-  /* SOMBRAS */
-  --shadow-soft:
-    0 24px 70px rgba(27, 21, 38, 0.08);
+  --shadow-soft: 0 24px 70px rgba(27, 21, 38, 0.08);
+  --shadow-card: 0 18px 50px rgba(27, 21, 38, 0.06);
 
-  --shadow-card:
-    0 18px 50px rgba(27, 21, 38, 0.06);
-
-  --shadow-purple:
-    0 30px 80px var(--color-purple-glow);
-
-  /* TRANSICIONES */
   --transition-fast: 160ms ease;
   --transition-normal: 240ms ease;
-  --transition-slow: 420ms ease;
 }
-
-/* =========================================
-   BASE GLOBAL
-========================================= */
 
 *,
 *::before,
@@ -88,7 +70,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + 12px);
+  scroll-padding-top: calc(var(--header-height) + 18px);
 }
 
 body {
@@ -128,13 +110,23 @@ h2,
 h3,
 p,
 figure,
-ul {
+ul,
+ol {
   margin: 0;
 }
 
-ul {
+ul,
+ol {
   list-style: none;
   padding: 0;
+}
+
+li {
+  list-style: none;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 :focus-visible {
@@ -146,28 +138,38 @@ ul {
   outline: none;
 }
 
-/* =========================================
-   COMPONENTES GLOBALES
-========================================= */
-
 .skip-link {
   background: var(--color-text);
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   color: var(--color-surface);
   font-size: var(--font-size-sm);
   font-weight: 600;
+  height: 1px;
   left: var(--page-padding);
-  min-height: 44px;
-  padding: 12px 18px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
   position: absolute;
-  top: 0;
-  transform: translateY(-160%);
+  top: 12px;
+  white-space: nowrap;
+  width: 1px;
   z-index: 200;
 }
 
 .skip-link:focus,
 .skip-link:focus-visible {
-  outline-color: var(--color-surface);
-  transform: translateY(12px);
+  clip: auto;
+  clip-path: none;
+  height: auto;
+  margin: 0;
+  min-height: 44px;
+  outline: 2px solid var(--color-surface);
+  outline-offset: 3px;
+  overflow: visible;
+  padding: 12px 18px;
+  width: auto;
 }
 
 .container {
@@ -186,15 +188,17 @@ ul {
 }
 
 .status-badge {
-  background: var(--color-purple-light);
+  background: var(--color-surface);
+  border: 1px solid rgba(75, 37, 143, 0.22);
   border-radius: var(--radius-pill);
   color: var(--color-purple);
   display: inline-flex;
-  font-size: var(--font-size-xs);
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  padding: 8px 12px;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  padding: 6px 10px;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -240,29 +244,30 @@ ul {
   color: var(--color-purple);
 }
 
-/* =========================================
-   MOTION
-========================================= */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal.is-visible {
+    animation: rise-in 500ms ease both;
+  }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 600ms ease,
-    transform 600ms ease;
+  .reveal-delay-1.is-visible {
+    animation-delay: 80ms;
+  }
+
+  .reveal-delay-2.is-visible {
+    animation-delay: 160ms;
+  }
 }
 
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+@keyframes rise-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(12px);
+  }
 
-.reveal-delay-1 {
-  transition-delay: 80ms;
-}
-
-.reveal-delay-2 {
-  transition-delay: 160ms;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -279,7 +284,8 @@ ul {
     transition-duration: 0.01ms !important;
   }
 
-  .reveal {
+  html.js .reveal:not(.is-visible),
+  html.js .reveal.is-visible {
     opacity: 1;
     transform: none;
   }
