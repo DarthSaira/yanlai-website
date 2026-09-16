@@ -105,7 +105,8 @@
 .hero-inner {
   display: flex;
   align-items: flex-end;
-  padding: var(--space-6) 0 var(--space-6);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
 }
 
 .hero-copy {
@@ -688,7 +689,8 @@
   }
 
   .hero-inner {
-    padding: 48px 0 44px;
+    padding-top: 48px;
+    padding-bottom: 44px;
   }
 
   .hero-copy h1 {
@@ -757,7 +759,8 @@
 
 @media (max-width: 600px) {
   .hero-inner {
-    padding: 36px 0 40px;
+    padding-top: 36px;
+    padding-bottom: 40px;
   }
 
   .hero-copy h1 {
