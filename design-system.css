@@ -249,12 +249,20 @@ li {
     animation: rise-in 500ms ease both;
   }
 
-  .reveal-delay-1.is-visible {
-    animation-delay: 80ms;
+  html.js .principle:not(.is-visible) {
+    opacity: 0;
   }
 
-  .reveal-delay-2.is-visible {
-    animation-delay: 160ms;
+  html.js .principle.is-visible {
+    animation: principle-in 400ms ease both;
+  }
+
+  html.js .principle-delay-1.is-visible {
+    animation-delay: 70ms;
+  }
+
+  html.js .principle-delay-2.is-visible {
+    animation-delay: 140ms;
   }
 }
 
@@ -267,6 +275,18 @@ li {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes principle-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -285,7 +305,9 @@ li {
   }
 
   html.js .reveal:not(.is-visible),
-  html.js .reveal.is-visible {
+  html.js .reveal.is-visible,
+  html.js .principle,
+  html.js .principle.is-visible {
     opacity: 1;
     transform: none;
   }

@@ -42,8 +42,25 @@
 
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
 
-    <link rel="stylesheet" href="design-system.css?v=2.1" />
-    <link rel="stylesheet" href="styles.css?v=2.2" />
+    <link rel="stylesheet" href="design-system.css?v=2.2" />
+    <link rel="stylesheet" href="styles.css?v=2.3" />
+
+    <script>
+      (function () {
+        try {
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return;
+          }
+
+          if (sessionStorage.getItem("yanlai-logo-intro") === "1") {
+            return;
+          }
+
+          sessionStorage.setItem("yanlai-logo-intro", "1");
+          document.documentElement.classList.add("logo-intro");
+        } catch (error) {}
+      })();
+    </script>
 
     <script type="application/ld+json">
       {
@@ -63,11 +80,39 @@
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="Yanlai home">
-          <img
+          <svg
             class="brand-logo"
-            src="assets/images/yanlai-logo.svg"
-            alt="Yanlai"
-          />
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 1634 233"
+            width="1634"
+            height="233"
+            role="img"
+            aria-labelledby="brand-logo-title"
+            focusable="false"
+          >
+            <title id="brand-logo-title">Yanlai</title>
+            <defs>
+              <linearGradient id="brand-letter-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#311181" />
+                <stop offset="0.52" stop-color="#22066d" />
+                <stop offset="1" stop-color="#17005b" />
+              </linearGradient>
+              <linearGradient id="brand-accent-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6840ff" />
+                <stop offset="0.58" stop-color="#8d31ff" />
+                <stop offset="1" stop-color="#a82cff" />
+              </linearGradient>
+            </defs>
+            <g class="logo-wordmark" fill="url(#brand-letter-gradient)">
+              <path d="M24 24H69L147 114L226 24H269L164 140V208H129V140Z" />
+              <path fill-rule="evenodd" d="M405 24H440L544 208H505L423 60L339 208H299ZM388 208H455L421 160Z" />
+              <path d="M633 24H669L830 169V24H865V208H830L668 64V208H633Z" />
+              <path d="M976 24H1011V174H1165V208H976Z" />
+              <path d="M1339 24H1375L1480 208H1440L1357 60L1274 208H1235Z" />
+              <path d="M1575 24H1610V208H1575Z" />
+            </g>
+            <path class="logo-accent" d="M421 160L455 208H388Z" fill="url(#brand-accent-gradient)" />
+          </svg>
         </a>
 
         <button
@@ -168,26 +213,14 @@
             </figure>
           </div>
 
-          <div class="workshop-areas reveal">
-            <p class="workshop-areas-label">Initial product focus</p>
+          <div class="workshop-focus reveal">
+            <p class="workshop-focus-label">Initial product focus</p>
 
-            <ul class="workshop-area-list">
-              <li>
-                <span>01</span>
-                <strong>Reception</strong>
-              </li>
-              <li>
-                <span>02</span>
-                <strong>Repair orders</strong>
-              </li>
-              <li>
-                <span>03</span>
-                <strong>Estimates</strong>
-              </li>
-              <li>
-                <span>04</span>
-                <strong>Payments</strong>
-              </li>
+            <ul class="workshop-focus-list" role="list">
+              <li>Reception</li>
+              <li>Repair orders</li>
+              <li>Estimates</li>
+              <li>Payments</li>
             </ul>
           </div>
         </div>
@@ -204,8 +237,8 @@
           </div>
 
           <div class="principles-grid">
-            <article class="principle-card reveal">
-              <span class="principle-index" aria-hidden="true">01</span>
+            <article class="principle">
+              <span class="principle-mark" aria-hidden="true"></span>
               <h3>Simple by design</h3>
               <p>
                 Less complexity, fewer unnecessary decisions and interfaces
@@ -213,16 +246,16 @@
               </p>
             </article>
 
-            <article class="principle-card reveal reveal-delay-1">
-              <span class="principle-index" aria-hidden="true">02</span>
+            <article class="principle principle-delay-1">
+              <span class="principle-mark" aria-hidden="true"></span>
               <h3>Built around real work</h3>
               <p>
                 Products shaped around the way businesses actually operate.
               </p>
             </article>
 
-            <article class="principle-card reveal reveal-delay-2">
-              <span class="principle-index" aria-hidden="true">03</span>
+            <article class="principle principle-delay-2">
+              <span class="principle-mark" aria-hidden="true"></span>
               <h3>Connected where it matters</h3>
               <p>
                 Information and processes designed to work together.
@@ -349,6 +382,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=2.1"></script>
+    <script src="script.js?v=2.2"></script>
   </body>
 </html>

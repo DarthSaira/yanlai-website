@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 const menuButton = document.getElementById("menuButton");
 const mainNavigation = document.getElementById("mainNavigation");
 
@@ -40,30 +42,29 @@ if (menuButton && mainNavigation) {
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
-const revealElements = document.querySelectorAll(".reveal");
 
-if (prefersReducedMotion) {
-  revealElements.forEach((element) => element.classList.add("is-visible"));
-} else {
-  const observer = new IntersectionObserver(
-    (entries, revealObserver) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    {
-      threshold: 0.05,
-      rootMargin: "0px 0px -6% 0px",
-    }
-  );
+function revealOnEnter(elements, options) {
+  if (!elements.length) {
+    return;
+  }
 
-  revealElements.forEach((element) => {
+  if (prefersReducedMotion || typeof IntersectionObserver !== "function") {
+    elements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries, revealObserver) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, options);
+
+  elements.forEach((element) => {
     const rect = element.getBoundingClientRect();
-    const alreadyVisible =
-      rect.top < window.innerHeight && rect.bottom > 0;
+    const alreadyVisible = rect.top < window.innerHeight && rect.bottom > 0;
 
     if (alreadyVisible) {
       element.classList.add("is-visible");
@@ -74,4 +75,30 @@ if (prefersReducedMotion) {
   });
 }
 
-document.documentElement.classList.add("js");
+revealOnEnter(document.querySelectorAll(".reveal"), {
+  threshold: 0.05,
+  rootMargin: "0px 0px -6% 0px",
+});
+
+revealOnEnter(document.querySelectorAll(".principle"), {
+  threshold: 0.01,
+  rootMargin: "0px 0px 0px 0px",
+});
+
+if (document.documentElement.classList.contains("logo-intro")) {
+  const brandLogo = document.querySelector(".brand-logo");
+
+  const clearLogoIntro = () => {
+    document.documentElement.classList.remove("logo-intro");
+  };
+
+  if (brandLogo) {
+    brandLogo.addEventListener("animationend", (event) => {
+      if (event.animationName === "logo-accent-in") {
+        clearLogoIntro();
+      }
+    });
+  }
+
+  window.setTimeout(clearLogoIntro, 1500);
+}
