@@ -10,8 +10,8 @@ function closeMenu() {
 
   mainNavigation.classList.remove("is-open");
   menuButton.setAttribute("aria-expanded", "false");
-  menuButton.setAttribute("aria-label", "Open menu");
-  menuButton.textContent = "Menu";
+  menuButton.setAttribute("aria-label", "Abrir menú");
+  menuButton.textContent = "Menú";
   document.body.classList.remove("menu-open");
 }
 
@@ -22,9 +22,9 @@ if (menuButton && mainNavigation) {
     menuButton.setAttribute("aria-expanded", String(menuIsOpen));
     menuButton.setAttribute(
       "aria-label",
-      menuIsOpen ? "Close menu" : "Open menu"
+      menuIsOpen ? "Cerrar menú" : "Abrir menú"
     );
-    menuButton.textContent = menuIsOpen ? "Close" : "Menu";
+    menuButton.textContent = menuIsOpen ? "Cerrar" : "Menú";
     document.body.classList.toggle("menu-open", menuIsOpen);
   });
 
