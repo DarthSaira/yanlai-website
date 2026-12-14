@@ -1,0 +1,106 @@
+/* =========================================
+   YANLAI V4 — TOKENS
+   Manrope (300, 400, 600) e Instrument Serif (400)
+   son subconjuntos latinos autoalojados.
+   Licencia: SIL Open Font License 1.1
+   assets/fonts/Manrope-OFL.txt
+   assets/fonts/InstrumentSerif-OFL.txt
+
+   Instrument Serif solo se usa en la variante
+   serif del wordmark, y solo con ?revision=1.
+========================================= */
+
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-300.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Manrope;
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/manrope-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/instrument-serif-latin-400.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Paleta base */
+  --color-ivory: #f4f2ed;
+  --color-concrete: #d1d0cb;
+  --color-stone: #a39c91;
+  --color-carbon: #202120;
+  --color-violet: #6745bc;
+  --color-hero-dark: #1a1b1a;
+
+  /*
+    Stone sobre ivory mide 2.43:1: no sirve para texto ni para el foco.
+    Sobre el hero oscuro mide 6.35:1 y sí puede ser texto secundario.
+    Violet sobre ivory mide 5.95:1. Sobre el hero oscuro mide 2.59:1,
+    así que en esa zona el foco usa ivory.
+  */
+  --color-bg: var(--color-ivory);
+  --color-bg-inverse: var(--color-hero-dark);
+  --color-surface: var(--color-ivory);
+  --color-text: var(--color-carbon);
+  --color-text-inverse: var(--color-ivory);
+  --color-text-secondary: var(--color-carbon);
+  --color-text-secondary-inverse: var(--color-stone);
+  --color-border: var(--color-concrete);
+  --color-accent: var(--color-violet);
+  --color-focus: var(--color-violet);
+  --color-focus-inverse: var(--color-ivory);
+
+  --font-sans: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-base: 1.0625rem;
+  --font-size-md: clamp(1.35rem, 2.2vw, 1.75rem);
+  --font-size-heading: clamp(2.3rem, 4.8vw, 4.6rem);
+  --font-size-section: clamp(1.8rem, 3.2vw, 2.8rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3.5rem;
+  --space-6: clamp(4rem, 8vw, 7rem);
+
+  --page-padding: clamp(1.25rem, 4.5vw, 4.5rem);
+  --content-width: 1120px;
+  --header-height: 4.5rem;
+
+  --radius-soft: 2px;
+  --radius-sheet: 34px;
+
+  --duration-fast: 180ms;
+  --duration-nav: 240ms;
+  --ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --depth-header: 20;
+  --depth-menu: 19;
+}

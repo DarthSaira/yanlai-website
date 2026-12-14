@@ -2,52 +2,40 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta
       name="description"
-      content="Yanlai es un estudio independiente de software. Diseña ideas y construye tecnología propia. Su primer proyecto, Yanlai Workshop, está en desarrollo."
+      content="Yanlai es un estudio independiente de ingeniería de software. Desarrolla sistemas a medida para empresas. Su primer producto, Orvia, está en desarrollo."
     />
-    <title>Yanlai — Diseñamos ideas. Construimos tecnología.</title>
+    <title>Yanlai — Software empresarial, construido con criterio.</title>
     <link rel="canonical" href="https://yanlaihq.com/" />
-    <meta name="theme-color" content="#09070F" />
+    <meta name="theme-color" content="#F4F2ED" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:url" content="https://yanlaihq.com/" />
-    <meta property="og:title" content="Yanlai — Diseñamos ideas. Construimos tecnología." />
+    <meta property="og:title" content="Yanlai — Software empresarial, construido con criterio." />
     <meta
       property="og:description"
-      content="Yanlai es un estudio independiente de software. Diseña ideas y construye tecnología propia. Su primer proyecto, Yanlai Workshop, está en desarrollo."
+      content="Yanlai es un estudio independiente de ingeniería de software. Desarrolla sistemas a medida para empresas. Su primer producto, Orvia, está en desarrollo."
     />
     <meta property="og:site_name" content="Yanlai" />
 
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Yanlai — Diseñamos ideas. Construimos tecnología." />
+    <meta name="twitter:title" content="Yanlai — Software empresarial, construido con criterio." />
     <meta
       name="twitter:description"
-      content="Yanlai es un estudio independiente de software. Diseña ideas y construye tecnología propia. Su primer proyecto, Yanlai Workshop, está en desarrollo."
+      content="Yanlai es un estudio independiente de ingeniería de software. Desarrolla sistemas a medida para empresas. Su primer producto, Orvia, está en desarrollo."
     />
 
     <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="design-system.css?v=3.1" />
-    <link rel="stylesheet" href="styles.css?v=3.1" />
-
-    <script>
-      (function () {
-        try {
-          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            return;
-          }
-
-          if (sessionStorage.getItem("yanlai-logo-intro") === "1") {
-            return;
-          }
-
-          sessionStorage.setItem("yanlai-logo-intro", "1");
-          document.documentElement.classList.add("logo-intro");
-        } catch (error) {}
-      })();
-    </script>
+    <link rel="preload" href="assets/fonts/manrope-latin-300.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/manrope-latin-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/tokens.css?v=4.0" />
+    <link rel="stylesheet" href="css/base.css?v=4.0" />
+    <link rel="stylesheet" href="css/header.css?v=4.0" />
+    <link rel="stylesheet" href="css/home.css?v=4.0" />
 
     <script type="application/ld+json">
       {
@@ -56,7 +44,7 @@
         "name": "Yanlai",
         "url": "https://yanlaihq.com/",
         "email": "hello@yanlaihq.com",
-        "description": "Yanlai es un estudio independiente de software. Diseña ideas y construye tecnología propia. Su primer proyecto, Yanlai Workshop, está en desarrollo."
+        "description": "Yanlai es un estudio independiente de ingeniería de software. Desarrolla sistemas a medida para empresas. Su primer producto, Orvia, está en desarrollo."
       }
     </script>
   </head>
@@ -65,41 +53,9 @@
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
     <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="#top" aria-label="Inicio de Yanlai">
-          <svg
-            class="brand-logo"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 1634 233"
-            width="1634"
-            height="233"
-            role="img"
-            aria-labelledby="brand-logo-title"
-            focusable="false"
-          >
-            <title id="brand-logo-title">Yanlai</title>
-            <defs>
-              <linearGradient id="brand-letter-gradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#F6F3FF" />
-                <stop offset="0.52" stop-color="#DDD0FF" />
-                <stop offset="1" stop-color="#C4B0FF" />
-              </linearGradient>
-              <linearGradient id="brand-accent-gradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#6840ff" />
-                <stop offset="0.58" stop-color="#8d31ff" />
-                <stop offset="1" stop-color="#a82cff" />
-              </linearGradient>
-            </defs>
-            <g class="logo-wordmark" fill="url(#brand-letter-gradient)">
-              <path d="M24 24H69L147 114L226 24H269L164 140V208H129V140Z" />
-              <path fill-rule="evenodd" d="M405 24H440L544 208H505L423 60L339 208H299ZM388 208H455L421 160Z" />
-              <path d="M633 24H669L830 169V24H865V208H830L668 64V208H633Z" />
-              <path d="M976 24H1011V174H1165V208H976Z" />
-              <path d="M1339 24H1375L1480 208H1440L1357 60L1274 208H1235Z" />
-              <path d="M1575 24H1610V208H1575Z" />
-            </g>
-            <path class="logo-accent" d="M421 160L455 208H388Z" fill="url(#brand-accent-gradient)" />
-          </svg>
+      <div class="header-inner">
+        <a class="wordmark" href="#top" data-wordmark data-variant="sans" aria-label="Inicio de Yanlai">
+          <span class="wordmark-name">yanlai</span><span class="wordmark-mark" aria-hidden="true">.</span>
         </a>
 
         <button
@@ -110,14 +66,13 @@
           aria-expanded="false"
           aria-controls="mainNavigation"
         >
-          Menú
+          <span class="menu-button-label">Menú</span>
         </button>
 
         <nav class="main-navigation" id="mainNavigation" aria-label="Principal">
+          <a href="#servicios">Servicios</a>
+          <a href="#productos">Productos</a>
           <a href="#estudio">Estudio</a>
-          <a href="#workshop">Workshop</a>
-          <a href="#filosofia">Filosofía</a>
-          <a href="#vision">Visión</a>
           <a href="#contacto">Contacto</a>
         </nav>
       </div>
@@ -125,204 +80,106 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-heading">
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <p class="eyebrow">Atelier digital</p>
-            <h1 id="hero-heading">
-              <span>Diseñamos ideas.</span>
-              <span>Construimos tecnología.</span>
-            </h1>
-            <p>
-              Un estudio independiente donde el diseño y la ingeniería se
-              encuentran para crear software propio.
-            </p>
-            <div class="hero-actions">
-              <a class="text-link" href="#workshop">Yanlai Workshop</a>
-              <a class="text-link text-link-quiet" href="#estudio">El estudio</a>
-            </div>
-          </div>
-
-          <div class="atelier" aria-hidden="true">
-            <svg class="atelier-art" viewBox="20 8 630 640" focusable="false">
-              <defs>
-                <linearGradient id="atelier-fill" x1="0.15" y1="0" x2="0.85" y2="1">
-                  <stop offset="0" stop-color="#F3ECFF" />
-                  <stop offset="0.28" stop-color="#9561FF" />
-                  <stop offset="1" stop-color="#7137DF" />
-                </linearGradient>
-                <linearGradient id="atelier-accent" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#6840ff" />
-                  <stop offset="0.58" stop-color="#8d31ff" />
-                  <stop offset="1" stop-color="#a82cff" />
-                </linearGradient>
-              </defs>
-
-              <g class="atelier-letter" fill="none" stroke="#C4B0FF" stroke-width="1.15" vector-effect="non-scaling-stroke" opacity="0.55" transform="translate(48, 36) scale(2.2) translate(-299, -24)">
-                <path d="M405 24H440L544 208H505L423 60L339 208H299Z" />
-              </g>
-
-              <g class="atelier-guides" fill="none" stroke="#9561FF" stroke-width="1" opacity="0.45">
-                <path d="M346 48V700" />
-                <path d="M48 556H690" />
-                <path d="M392 150L90 600" />
-                <path d="M300 168L640 612" />
-              </g>
-
-              <g class="atelier-shadow">
-                <path d="M421 160L455 208H388Z" fill="#3B1A86" />
-              </g>
-
-              <g class="atelier-form" transform="translate(132, 228) scale(6.5) translate(-388, -160)">
-                <path d="M421 160L455 208H388Z" fill="url(#atelier-fill)" />
-                <path d="M421 160L455 208H388Z" fill="none" stroke="#F5F3FA" stroke-width="1.15" vector-effect="non-scaling-stroke" opacity="0.55" />
-              </g>
-
-              <g class="atelier-core" transform="translate(214, 292) scale(3.15) translate(-388, -160)">
-                <path d="M421 160L455 208H388Z" fill="#F5F3FA" opacity="0.2" />
-              </g>
-
-              <g class="atelier-accent" transform="translate(430, 470) scale(1.65) translate(-388, -160)">
-                <path d="M421 160L455 208H388Z" fill="url(#atelier-accent)" />
-              </g>
-            </svg>
-          </div>
+        <div class="container hero-copy">
+          <h1 id="hero-heading">Software empresarial, construido con criterio.</h1>
+          <p>
+            Yanlai es un estudio independiente de ingeniería de software.
+            Desarrollamos sistemas a medida para empresas y productos propios.
+          </p>
+          <a class="button" href="#contacto">Hablar con Yanlai</a>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>orvia<span class="wordmark-mark">.</span> está en desarrollo</p>
         </div>
       </section>
 
-      <section class="studio" id="estudio" aria-labelledby="estudio-heading">
-        <div class="container studio-layout">
-          <p class="studio-kicker">El estudio</p>
+      <section class="section" id="servicios" aria-labelledby="servicios-heading">
+        <div class="container">
+          <p class="kicker">Servicios</p>
+          <h2 id="servicios-heading">Servicios tecnológicos para empresas.</h2>
+          <ol class="service-list">
+            <li>Desarrollo web corporativo</li>
+            <li>Digitalización empresarial</li>
+            <li>Automatización de procesos</li>
+            <li>Software a medida</li>
+            <li>Mantenimiento y soporte</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section" id="productos" aria-labelledby="productos-heading">
+        <div class="container">
+          <p class="kicker">Productos propios</p>
+          <h2 id="productos-heading">
+            <span class="product-name">orvia<span class="wordmark-mark">.</span></span>
+          </h2>
+          <p class="product-line">El taller, en orden.</p>
+          <p class="product-copy">
+            Orvia es el primer producto propio de Yanlai: software de gestión
+            operativa para talleres de vehículos.
+          </p>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>En desarrollo</p>
+        </div>
+      </section>
+
+      <section class="section" id="estudio" aria-labelledby="estudio-heading">
+        <div class="container">
+          <p class="kicker">Estudio</p>
           <h2 id="estudio-heading">Software con la sensibilidad de un estudio.</h2>
-          <div class="studio-copy reveal">
-            <p>
-              Diseñamos y desarrollamos productos propios. Partimos de una
-              actividad real y dejamos solo lo que hace falta para entenderlos
-              desde el primer uso.
+          <div class="studio-intro">
+            <p class="section-lead">
+              Un estudio independiente donde el diseño y la ingeniería se
+              encuentran para crear software propio. Partimos de una actividad
+              real y dejamos solo lo que hace falta para entenderlo desde el
+              primer uso.
             </p>
-            <ul class="studio-notes" role="list">
+            <ul class="studio-notes">
               <li>Productos propios</li>
               <li>Oficio continuo</li>
               <li>Uso real</li>
             </ul>
           </div>
-        </div>
-      </section>
 
-      <section class="workshop" id="workshop" aria-labelledby="workshop-heading">
-        <div class="container workshop-frame">
-          <div class="workshop-heading reveal">
-            <div>
-              <p class="eyebrow">Primer proyecto</p>
-              <h2 id="workshop-heading">Yanlai Workshop</h2>
-            </div>
-            <p class="status-badge">En desarrollo</p>
-          </div>
-
-          <figure class="workshop-preview reveal">
-            <img
-              class="workshop-image"
-              src="assets/images/workshop-home-es.png"
-              alt="Pantalla de inicio de Yanlai Workshop durante el desarrollo, con los módulos Recepción, Cobros y Gestión."
-            />
-            <figcaption>
-              Pantalla de inicio durante el desarrollo. Módulos visibles:
-              Recepción, Cobros y Gestión.
-            </figcaption>
-          </figure>
-
-          <div class="workshop-aside reveal">
-            <p>
-              Software de gestión para talleres independientes. Todavía en
-              desarrollo.
-            </p>
-            <p class="workshop-focus-label">Foco inicial</p>
-            <ul class="workshop-focus-list" role="list">
-              <li>Recepción</li>
-              <li>Órdenes de reparación</li>
-              <li>Presupuestos</li>
-              <li>Pagos</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="philosophy" id="filosofia" aria-labelledby="filosofia-heading">
-        <div class="container">
-          <p class="eyebrow">Filosofía</p>
-          <h2 class="philosophy-title" id="filosofia-heading">
-            <span>Menos ruido.</span>
-            <span class="philosophy-accent">Más propósito.</span>
-          </h2>
-
-          <div class="philosophy-list">
-            <article class="principle">
+          <div class="principles">
+            <article>
               <h3>Diseño funcional</h3>
               <p>Menos complejidad y una interfaz que se mantiene clara.</p>
             </article>
-            <article class="principle principle-delay-1">
+            <article>
               <h3>Tecnología útil</h3>
               <p>Pensada desde la forma real de trabajar.</p>
             </article>
-            <article class="principle principle-delay-2">
+            <article>
               <h3>Atención al detalle</h3>
               <p>La información y el proceso, resueltos juntos.</p>
             </article>
           </div>
+
+          <p class="studio-vision">
+            Una familia de productos digitales propios, con la misma atención
+            en cada uno. Hoy, el trabajo está en Orvia.
+          </p>
         </div>
       </section>
 
-      <section class="vision" id="vision" aria-labelledby="vision-heading">
-        <div class="container vision-layout">
-          <svg class="vision-mark" viewBox="0 0 240 210" aria-hidden="true" focusable="false">
-            <g transform="translate(18, 22) scale(2.7) translate(-388, -160)" opacity="0.45">
-              <path d="M421 160L455 208H388Z" fill="#3B1A86" />
-            </g>
-            <g transform="translate(0, 0) scale(2.7) translate(-388, -160)">
-              <path d="M421 160L455 208H388Z" fill="#9561FF" />
-            </g>
-            <g transform="translate(46, 48) scale(1.15) translate(-388, -160)">
-              <path d="M421 160L455 208H388Z" fill="#F5F3FA" opacity="0.22" />
-            </g>
-          </svg>
-          <div class="vision-copy reveal">
-            <p class="eyebrow">Visión</p>
-            <h2 id="vision-heading">Útiles, duraderos y cuidados.</h2>
-            <p>
-              Una familia de productos digitales propios, con la misma atención
-              en cada uno. Hoy, el trabajo está en Yanlai Workshop.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact" id="contacto" aria-labelledby="contacto-heading">
-        <div class="container contact-layout">
-          <p class="eyebrow">Contacto</p>
+      <section class="section" id="contacto" aria-labelledby="contacto-heading">
+        <div class="container">
+          <p class="kicker">Contacto</p>
           <h2 id="contacto-heading">Hablemos.</h2>
           <a class="contact-email" href="mailto:hello@yanlaihq.com">hello@yanlaihq.com</a>
-          <p>Para el estudio o para Yanlai Workshop.</p>
+          <p>Para el estudio o para Orvia.</p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
       <div class="container footer-content">
-        <div class="footer-brand">
-          <a href="#top" aria-label="Inicio de Yanlai">
-            <img
-              class="footer-logo"
-              src="assets/images/yanlai-logo-dark.svg"
-              alt="Yanlai"
-            />
-          </a>
-          <p>Atelier digital.</p>
-        </div>
+        <a class="wordmark" href="#top" data-variant="sans" aria-label="Inicio de Yanlai">
+          <span class="wordmark-name">yanlai</span><span class="wordmark-mark" aria-hidden="true">.</span>
+        </a>
 
         <nav class="footer-links" aria-label="Pie">
+          <a href="#servicios">Servicios</a>
+          <a href="#productos">Productos</a>
           <a href="#estudio">Estudio</a>
-          <a href="#workshop">Workshop</a>
-          <a href="#filosofia">Filosofía</a>
-          <a href="#vision">Visión</a>
           <a href="#contacto">Contacto</a>
         </nav>
 
@@ -333,6 +190,6 @@
       </div>
     </footer>
 
-    <script src="script.js?v=3.1"></script>
+    <script type="module" src="js/main.js?v=4.0"></script>
   </body>
 </html>
