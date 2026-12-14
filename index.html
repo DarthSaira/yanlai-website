@@ -8,6 +8,12 @@
       content="Yanlai es un estudio independiente de ingeniería de software. Desarrolla sistemas a medida para empresas. Su primer producto, Orvia, está en desarrollo."
     />
     <title>Yanlai — Software empresarial, construido con criterio.</title>
+    <script>
+      document.documentElement.classList.add("js");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.dataset.reducedMotion = "";
+      }
+    </script>
     <link rel="canonical" href="https://yanlaihq.com/" />
     <meta name="theme-color" content="#1A1B1A" />
 
@@ -32,12 +38,12 @@
     <link rel="preload" href="assets/fonts/manrope-latin-300.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope-latin-600.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/tokens.css?v=4.2" />
-    <link rel="stylesheet" href="css/base.css?v=4.2" />
-    <link rel="stylesheet" href="css/header.css?v=4.2" />
-    <link rel="stylesheet" href="css/hero.css?v=4.2" />
-    <link rel="stylesheet" href="css/layers.css?v=4.3" />
-    <link rel="stylesheet" href="css/home.css?v=4.2" />
+    <link rel="stylesheet" href="css/tokens.css?v=4.4" />
+    <link rel="stylesheet" href="css/base.css?v=4.4" />
+    <link rel="stylesheet" href="css/header.css?v=4.4" />
+    <link rel="stylesheet" href="css/hero.css?v=4.8" />
+    <link rel="stylesheet" href="css/layers.css?v=4.4" />
+    <link rel="stylesheet" href="css/home.css?v=4.4" />
 
     <script type="application/ld+json">
       {
@@ -82,7 +88,11 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-pin" id="heroPin">
+          <div class="hero-sticky" id="heroSticky">
+            <div class="hero-layer hero-layer-dark">
         <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-layout">
           <div class="hero-copy">
             <div class="hero-message hero-message-separated">
@@ -103,7 +113,7 @@
             <p class="status"><span class="status-dot" aria-hidden="true"></span>orvia<span class="wordmark-mark">.</span> está en desarrollo</p>
           </div>
 
-          <div class="scene" aria-hidden="true">
+          <div class="scene scene-dark" aria-hidden="true">
             <div class="scene-tilt">
               <div class="scene-window">
                 <div class="panel panel-nav">
@@ -142,6 +152,9 @@
               <div class="scene-sphere"></div>
             </div>
           </div>
+            </div>
+          </div>
+        </div>
         </div>
       </section>
 
@@ -244,6 +257,6 @@
       </div>
     </footer>
 
-    <script type="module" src="js/main.js?v=4.2"></script>
+    <script type="module" src="js/main.js?v=4.8"></script>
   </body>
 </html>

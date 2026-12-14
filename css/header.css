@@ -200,32 +200,28 @@ body[data-scene="separated"] .main-navigation.is-open a {
   color: var(--color-ivory);
 }
 
-.revision-bar {
-  background: var(--color-ivory);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-soft);
-  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
-  color: var(--color-carbon);
-  display: flex;
-  gap: 0.25rem;
-  padding: 0.3rem;
-  position: fixed;
-  right: max(1rem, env(safe-area-inset-right, 0px));
-  z-index: var(--depth-revision);
+body.is-page-light .site-header {
+  background: var(--color-bg);
+  border-bottom-color: var(--color-border);
+  color: var(--color-text);
 }
 
-.revision-bar button {
-  background: transparent;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-  font-size: var(--font-size-xs);
-  font-weight: 600;
-  min-height: 36px;
-  padding: 0 0.8rem;
+body.is-page-light .site-header :focus-visible {
+  outline-color: var(--color-focus);
 }
 
-.revision-bar button[aria-pressed="true"] {
-  background: var(--color-carbon);
-  color: var(--color-ivory);
+body.is-page-light .main-navigation a:hover {
+  color: var(--color-accent);
+  text-decoration: none;
 }
+
+body.is-page-light .main-navigation.is-open {
+  background: var(--color-bg);
+  border-bottom-color: var(--color-border);
+}
+
+body.is-page-light .main-navigation.is-open a {
+  border-bottom-color: var(--color-border);
+  color: var(--color-text);
+}
+

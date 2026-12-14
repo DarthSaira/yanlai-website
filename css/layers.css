@@ -12,8 +12,7 @@
   width: min(100%, 600px, 70svh);
 }
 
-body[data-scene="assembled"] .scene {
-  --g: 0;
+.scene-light {
   --panel-bg: var(--color-panel-light);
   --panel-nav-bg: var(--color-panel-light-nav);
   --panel-fg: var(--color-carbon);
@@ -145,7 +144,7 @@ body[data-scene="assembled"] .scene {
   width: 9%;
 }
 
-body[data-scene="assembled"] .scene-sphere {
+.scene-light .scene-sphere {
   box-shadow: 0 16px 24px -12px rgba(103, 69, 188, 0.45);
 }
 

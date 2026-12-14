@@ -29,6 +29,18 @@
   z-index: 1;
 }
 
+.hero-layer-light {
+  display: none;
+}
+
+.hero-glow {
+  background: radial-gradient(460px circle at var(--mx, 72%) var(--my, 38%), rgba(244, 242, 237, 0.1), transparent 70%);
+  inset: 0;
+  opacity: calc(1 - var(--p, 0));
+  pointer-events: none;
+  position: absolute;
+}
+
 .hero h1,
 .hero-assembled-title {
   font-size: var(--font-size-heading);
@@ -54,8 +66,8 @@ body[data-scene="separated"] .hero :focus-visible {
   outline-color: var(--color-focus-inverse);
 }
 
-body[data-scene="separated"] .hero-message-assembled,
-body[data-scene="assembled"] .hero-message-separated {
+html:not(.motion) body[data-scene="separated"] .hero-message-assembled,
+html:not(.motion) body[data-scene="assembled"] .hero-message-separated {
   clip: rect(0, 0, 0, 0);
   clip-path: inset(50%);
   height: 1px;
@@ -129,5 +141,156 @@ body[data-scene="assembled"] .hero .button:hover {
   .hero h1,
   .hero-assembled-title {
     font-size: clamp(1.7rem, 4.2vh, 2.6rem);
+  }
+}
+
+/*
+  Escritorio con movimiento: escena sticky de 220svh.
+  El texto claro entra en p=0.08 y el oscuro empieza a salir en p=0.20.
+  El encabezado pasa a claro en p=0.55, cuando el círculo cubre el viewport.
+*/
+html.motion .hero {
+  background: transparent;
+  overflow: visible;
+  padding: 0;
+}
+
+html.motion .hero-pin {
+  --p: 0;
+  --mx: 72%;
+  --my: 38%;
+  height: 220svh;
+  margin-top: calc(-1 * (var(--header-height) + env(safe-area-inset-top, 0px)));
+}
+
+html.motion .hero-sticky {
+  background: var(--color-hero-dark);
+  height: 100svh;
+  overflow: hidden;
+  position: sticky;
+  top: 0;
+}
+
+html.motion .hero-layer {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+}
+
+html.motion .hero-layer-light {
+  background: var(--color-ivory);
+  clip-path: circle(calc(var(--p) * 160vmax) at var(--ox, 72%) var(--oy, 42%));
+  color: var(--color-carbon);
+  display: block;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+html.motion .scene-tilt {
+  will-change: transform;
+}
+
+html.motion .hero-layout {
+  box-sizing: border-box;
+  height: 100%;
+  padding-top: calc(var(--header-height) + env(safe-area-inset-top, 0px));
+}
+
+html.motion .hero-copy {
+  display: grid;
+}
+
+html.motion .hero-copy .button,
+html.motion .hero-copy .status {
+  justify-self: start;
+}
+
+html.motion .hero-message-separated,
+html.motion .hero-message-assembled {
+  clip: auto;
+  clip-path: none;
+  grid-area: 1 / 1;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: relative;
+  white-space: normal;
+  width: auto;
+}
+
+html.motion .hero-layer-dark .hero-message-separated {
+  opacity: clamp(0, calc(1 - max(0, var(--p) - 0.2) * 4.2), 1);
+}
+
+html.motion .hero-layer-dark .hero-message-assembled,
+html.motion .hero-layer-light .hero-message-separated {
+  opacity: 0;
+}
+
+html.motion .hero-layer-light .hero-message-assembled {
+  opacity: clamp(0, calc((var(--p) - 0.08) * 3.6), 1);
+}
+
+html.motion .hero-layer-light .hero-lead,
+html.motion .hero-layer-light .status {
+  color: var(--color-text);
+}
+
+html.motion .hero-layer-light .button,
+html.motion .hero-layer-light .status {
+  display: none;
+}
+
+body.is-page-light .hero-layer-dark .button {
+  background: var(--color-carbon);
+  border-color: var(--color-carbon);
+  color: var(--color-ivory);
+}
+
+body.is-page-light .hero-layer-dark .status {
+  color: var(--color-text);
+}
+
+@media (max-width: 800px), (max-height: 520px) {
+  html.motion .hero-pin {
+    height: auto;
+    margin-top: 0;
+  }
+
+  html.motion .hero-sticky {
+    height: auto;
+    overflow: visible;
+    position: relative;
+  }
+
+  html.motion .hero-layer-light {
+    display: none;
+  }
+
+  html.motion .hero {
+    background: var(--color-hero-dark);
+    padding: 1.25rem 0 1.75rem;
+  }
+
+  html.motion .hero-layer,
+  html.motion .hero-layout {
+    height: auto;
+    padding-top: 0;
+    position: relative;
+  }
+
+  html.motion .hero-message-assembled {
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  html.motion .hero-layer-dark .hero-message-separated {
+    opacity: 1;
   }
 }

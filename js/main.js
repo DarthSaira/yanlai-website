@@ -1,5 +1,5 @@
 import { initHeader } from "./components/header.js";
-import { initHeroReview } from "./components/hero.js";
+import { initHero } from "./components/hero.js?v=4.8";
 
 initHeader();
-initHeroReview();
+initHero();
