@@ -1,0 +1,240 @@
+/*
+  Vestíbulo de Living Headquarters.
+  Vive en el flujo del documento, después del hero.
+  No usa paneles fijos ni bloquea el scroll.
+*/
+
+.lobby {
+  background: var(--color-ivory);
+  color: var(--color-carbon);
+  padding: clamp(2.5rem, 6vw, 4rem) 0 var(--space-6);
+}
+
+.lobby .container {
+  max-width: 1500px;
+}
+
+.lobby-head {
+  align-items: end;
+  display: grid;
+  gap: 0.4rem 3rem;
+  grid-template-columns: 1.4fr 1fr;
+  margin-bottom: 1.5rem;
+}
+
+.lobby-title {
+  font-size: clamp(1.7rem, 3.4vw, 2.9rem);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin: 0;
+  max-width: 20ch;
+}
+
+.lobby-lead {
+  margin: 0;
+  max-width: 24rem;
+}
+
+.lobby-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: 1.15fr 1fr;
+  height: max(440px, calc(100svh - var(--header-height) - 14rem));
+}
+
+.lobby-card {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: 1.2rem 1.4rem;
+  position: relative;
+  text-decoration: none;
+}
+
+.lobby-card:hover {
+  box-shadow: inset 0 0 0 1px var(--color-violet);
+}
+
+.lobby-card svg {
+  pointer-events: none;
+  position: absolute;
+}
+
+.lobby-card svg * {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.lobby-index {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+
+.lobby-card h3 {
+  font-size: clamp(1.45rem, 2.6vw, 2.7rem);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  margin: 0.2rem 0 0.45rem;
+  max-width: 100%;
+}
+
+.lobby-card p {
+  font-size: 0.93rem;
+  margin: 0;
+  max-width: 21rem;
+  opacity: 0.85;
+}
+
+.lobby-mark {
+  align-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  display: grid;
+  font-size: 1.1rem;
+  height: 30px;
+  justify-content: center;
+  line-height: 1;
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  transition: background 0.25s, border-color 0.25s, color 0.25s, transform 0.4s;
+  width: 30px;
+}
+
+.lobby-card:hover .lobby-mark {
+  background: var(--color-violet);
+  border-color: var(--color-violet);
+  color: var(--color-ivory);
+  transform: rotate(90deg);
+}
+
+.lobby-card-products {
+  background: var(--color-carbon);
+  color: var(--color-ivory);
+  grid-column: 1 / 8;
+  grid-row: 1 / 3;
+}
+
+.lobby-card-solutions {
+  background: var(--color-concrete);
+  grid-column: 8 / 13;
+  grid-row: 1;
+}
+
+.lobby-card-studio {
+  background: var(--color-stone);
+  grid-column: 8 / 11;
+  grid-row: 2;
+}
+
+.lobby-card-contact {
+  box-shadow: inset 0 0 0 1px rgba(32, 33, 32, 0.25);
+  grid-column: 11 / 13;
+  grid-row: 2;
+}
+
+.lobby-card-products svg {
+  right: 4%;
+  top: 7%;
+  width: 64%;
+}
+
+.lobby-card-solutions svg {
+  left: 1.4rem;
+  top: 12%;
+  width: 58%;
+}
+
+.lobby-card-studio svg {
+  right: 0;
+  top: 0;
+  width: 80%;
+}
+
+.lobby-card-contact svg {
+  right: -18%;
+  top: -8%;
+  width: 70%;
+}
+
+.lobby-card-products:hover .g2 {
+  transform: translate(8px, -8px);
+}
+
+.lobby-card-products:hover .g3 {
+  transform: translate(14px, 8px);
+}
+
+.lobby-card-products:hover .sph {
+  transform: translate(-6px, 10px);
+}
+
+.lobby-card-solutions:hover .w1 {
+  transform: translateY(-5px);
+}
+
+.lobby-card-solutions:hover .w3 {
+  transform: translateY(5px);
+}
+
+.lobby-card-solutions:hover .cr {
+  transform: scale(1.12);
+  transform-origin: center;
+}
+
+.lobby-card-studio .ar {
+  transform-box: fill-box;
+  transform-origin: 70% 40%;
+}
+
+.lobby-card-studio:hover .ar {
+  transform: rotate(14deg);
+}
+
+.lobby-card-contact:hover .big {
+  transform: translate(-10px, -10px);
+}
+
+.lobby-return {
+  margin: 0 0 var(--space-3);
+}
+
+.lobby-return a {
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+}
+
+.lobby-return a:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 900px) {
+  .lobby-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lobby-grid {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .lobby-card {
+    min-height: 190px;
+  }
+
+  .lobby-card-products {
+    min-height: 300px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lobby-card svg *,
+  .lobby-mark {
+    transition: none;
+  }
+}
