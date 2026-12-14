@@ -33,11 +33,15 @@ const MODULE_COPY = [
   "Planificación del trabajo y organización del equipo.",
 ];
 
+let started = false;
+
 export function initHeadquarters() {
   const stage = document.getElementById("sede");
-  if (!stage) {
+  if (!stage || started) {
     return;
   }
+
+  started = true;
 
   const panels = {};
   ORDER.forEach((id) => {
@@ -47,9 +51,12 @@ export function initHeadquarters() {
   const strip = stage.querySelector(".hq-strip");
   const stripLabel = stage.querySelector(".hq-strip-label");
   const links = document.querySelectorAll(".main-navigation a, .footer-links a");
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let reduced = motion.matches;
   let current = "vestibulo";
   let previous = null;
+  let focusTimer = 0;
+  let sphereFrame = 0;
 
   const alias = (value) => ALIAS[value] || "";
 
@@ -90,12 +97,14 @@ export function initHeadquarters() {
       if (previous) {
         strip.hidden = false;
         strip.setAttribute("aria-label", `Volver a ${NAMES[previous]}`);
+        stage.dataset.prev = previous;
         if (stripLabel) {
           stripLabel.textContent = NAMES[previous];
         }
       } else {
         strip.hidden = true;
         strip.removeAttribute("aria-label");
+        delete stage.dataset.prev;
       }
     }
 
@@ -123,12 +132,22 @@ export function initHeadquarters() {
   };
 
   const focusHeading = (id) => {
-    const heading = panels[id].querySelector("h2");
+    window.clearTimeout(focusTimer);
+    const heading = panels[id] && panels[id].querySelector("h2");
     if (!heading) {
       return;
     }
 
-    window.setTimeout(() => {
+    focusTimer = window.setTimeout(() => {
+      if (current !== id) {
+        return;
+      }
+
+      const active = document.activeElement;
+      if (active && panels[id].contains(active) && active !== heading) {
+        return;
+      }
+
       heading.focus({ preventScroll: true });
     }, reduced ? 0 : 620);
   };
@@ -239,6 +258,22 @@ export function initHeadquarters() {
     go("vestibulo");
   }, true);
 
+  window.addEventListener("resize", () => {
+    stage.scrollLeft = 0;
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    stage.classList.toggle("is-paused", document.hidden);
+    if (document.hidden && sphereFrame) {
+      window.cancelAnimationFrame(sphereFrame);
+      sphereFrame = 0;
+    }
+  });
+
+  motion.addEventListener("change", () => {
+    reduced = motion.matches;
+  });
+
   const moduleButtons = stage.querySelectorAll("[data-module]");
   const moduleViews = stage.querySelectorAll("[data-module-view]");
   const moduleCopy = document.getElementById("orvia-module-copy");
@@ -305,11 +340,30 @@ export function initHeadquarters() {
   const copyButton = stage.querySelector(".hq-copy");
   const copyStatus = stage.querySelector(".hq-copy-status");
 
-  if (sphere && contact && !reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  if (sphere && contact && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let point = null;
+
     contact.addEventListener("pointermove", (event) => {
-      const x = (event.clientX / window.innerWidth - 0.5) * -30;
-      const y = (event.clientY / window.innerHeight - 0.5) * -30;
-      sphere.style.transform = `translate(${x}px, ${y}px)`;
+      if (reduced || current !== "contacto" || document.hidden) {
+        return;
+      }
+
+      point = { x: event.clientX, y: event.clientY };
+      if (sphereFrame) {
+        return;
+      }
+
+      sphereFrame = window.requestAnimationFrame(() => {
+        sphereFrame = 0;
+        if (!point || current !== "contacto" || document.hidden) {
+          return;
+        }
+
+        const x = (point.x / window.innerWidth - 0.5) * -30;
+        const y = (point.y / window.innerHeight - 0.5) * -30;
+        sphere.style.transform = `translate(${x}px, ${y}px)`;
+        point = null;
+      });
     });
   }
 

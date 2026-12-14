@@ -48,6 +48,10 @@ function initMenu() {
     }
 
     openMenu();
+    const firstLink = navigation.querySelector("a");
+    if (firstLink) {
+      firstLink.focus();
+    }
   });
 
   navigation.querySelectorAll("a").forEach((link) => {
@@ -55,9 +59,29 @@ function initMenu() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && navigation.classList.contains("is-open")) {
+    if (!navigation.classList.contains("is-open")) {
+      return;
+    }
+
+    if (event.key === "Escape") {
       closeMenu();
       menuButton.focus();
+      return;
+    }
+
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    const focusable = [menuButton, ...navigation.querySelectorAll("a")];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
   });
 

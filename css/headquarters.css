@@ -131,6 +131,10 @@
   grid-row: 2;
 }
 
+.lobby-card-studio .lobby-index {
+  opacity: 1;
+}
+
 .lobby-card-contact {
   box-shadow: inset 0 0 0 1px rgba(32, 33, 32, 0.25);
   grid-column: 11 / 13;
@@ -212,6 +216,12 @@
   color: var(--color-accent);
 }
 
+@media (min-width: 901px) and (max-width: 1200px) {
+  .lobby-card-contact h3 {
+    font-size: 1.15rem;
+  }
+}
+
 @media (max-width: 900px) {
   .lobby-head {
     grid-template-columns: minmax(0, 1fr);
@@ -255,18 +265,26 @@
 .hq-strip {
   background: transparent;
   border: 0;
-  color: inherit;
+  color: var(--color-carbon);
   cursor: pointer;
   display: flex;
   font-size: 0.8rem;
   justify-content: center;
   left: 0;
-  padding: 1.2rem 0;
+  padding: 0;
   position: absolute;
   top: 0;
   bottom: 0;
   width: var(--hq-strip);
   z-index: 6;
+}
+
+.hq-stage[data-prev="estudio"] .hq-strip {
+  color: var(--color-ivory);
+}
+
+.hq-stage[data-prev="estudio"] .hq-strip:focus-visible {
+  outline-color: var(--color-ivory);
 }
 
 .hq-strip[hidden] {
@@ -305,14 +323,16 @@
 }
 
 .hq-back {
+  align-items: center;
   background: none;
   border: 0;
   color: inherit;
   display: inline-flex;
   font-size: 0.92rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1rem;
+  min-height: 44px;
   opacity: 0.8;
-  padding: 0.4rem 0;
+  padding: 0.4rem 0.2rem;
 }
 
 .hq-back:hover {
@@ -488,6 +508,7 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
   border-radius: 6px;
   color: #55524c;
   font-size: 0.95rem;
+  min-height: 44px;
   padding: 0.6rem 0.7rem;
   text-align: left;
 }
@@ -634,18 +655,13 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
   border: 0;
   border-top: 1px solid rgba(32, 33, 32, 0.2);
   display: block;
-  opacity: 0.5;
   padding: 1.2rem 0;
   text-align: left;
   width: 100%;
 }
 
-.hq-sol-list button:hover,
-.hq-sol-list button[aria-pressed="true"] {
-  opacity: 1;
-}
-
 .hq-sol-list strong {
+  color: color-mix(in srgb, var(--color-carbon) 55%, #e4e2dc);
   display: block;
   font-size: clamp(2rem, 4.4vw, 3.6rem);
   font-weight: 300;
@@ -653,7 +669,12 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
   line-height: 1;
 }
 
-.hq-sol-list button[aria-pressed="true"] strong {
+.hq-sol-list button:hover strong {
+  color: var(--color-carbon);
+}
+
+.hq-sol-list button[aria-pressed="true"] strong,
+.hq-sol-list button[aria-pressed="true"]:hover strong {
   color: var(--color-violet);
 }
 
@@ -693,6 +714,10 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
 
 .hq-estudio h2 {
   font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+}
+
+.hq-estudio :focus-visible {
+  outline-color: var(--color-ivory);
 }
 
 .hq-estudio-grid {
@@ -778,6 +803,10 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
   justify-content: center;
   min-height: calc(100svh - var(--header-height) - 6rem);
   position: relative;
+}
+
+.hq-contact-inner .hq-back {
+  align-self: flex-start;
 }
 
 .hq-contact-inner h2 {
@@ -901,6 +930,14 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
     animation: hq-move 4s linear infinite;
     offset-path: path("M70 330 L170 170 L300 240 L350 90");
   }
+
+  .hq-stage.is-paused .hq-rotor,
+  .hq-stage.is-paused .hq-mover,
+  html.js .hq-panel:not(.is-current) .hq-rotor,
+  html.js .hq-panel:not(.is-current) .hq-mover,
+  .hq-sol-stage g[data-graphic="auto"]:not(.is-on) .hq-mover {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes hq-spin {
@@ -914,7 +951,31 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
 @media (max-width: 900px) {
   .hq-stage { --hq-strip: 22px; }
 
-  .hq-strip-label { font-size: 0.7rem; }
+  .hq-strip {
+    justify-content: flex-start;
+    width: 44px;
+  }
+
+  .hq-strip::before {
+    content: "";
+    inset: 0 auto 0 0;
+    position: absolute;
+    width: var(--hq-strip);
+  }
+
+  .hq-strip:hover {
+    background: transparent;
+  }
+
+  .hq-strip:hover::before {
+    background: rgba(103, 69, 188, 0.18);
+  }
+
+  .hq-strip-label {
+    font-size: 0.7rem;
+    text-align: center;
+    width: var(--hq-strip);
+  }
 
   .hq-window,
   .hq-sol-grid,
@@ -929,7 +990,47 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
     padding: 0.5rem;
   }
 
+  .hq-window-side button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
   .hq-window-side b { display: none; }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .lobby-card { min-height: 148px; }
+
+  .lobby-card-products { min-height: 200px; }
+
+  .hq-contact-inner {
+    min-height: 0;
+  }
+
+  .hq-contact-inner h2 {
+    font-size: clamp(2.6rem, 9vw, 4.8rem);
+  }
+
+  .hq-sphere {
+    width: min(28vmin, 160px);
+  }
+
+  .hq-window {
+    min-height: 0;
+  }
+}
+
+html:not(.js) .hq-sol-detail {
+  display: block;
+}
+
+html:not(.js) .hq-principles button {
+  opacity: 1;
+}
+
+html:not(.js) .hq-principles span {
+  margin-top: 0.4rem;
+  max-height: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
