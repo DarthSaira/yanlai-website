@@ -20,21 +20,189 @@
   max-width: 38rem;
 }
 
-.service-list {
+.orvia-layout {
+  align-items: start;
+  display: grid;
+  gap: var(--space-5);
   margin-top: var(--space-5);
 }
 
-.service-list li {
+.orvia-descriptor {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
+}
+
+.capability-heading {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.capability-list {
+  margin: 0;
+  max-width: 40rem;
+  padding: 0;
+}
+
+.capability-list li {
+  padding: 0.35rem 0 0.35rem 0.9rem;
+  position: relative;
+}
+
+.capability-list li::before {
+  background: var(--color-accent);
+  border-radius: 50%;
+  content: "";
+  height: 5px;
+  left: 0;
+  position: absolute;
+  top: 0.72rem;
+  width: 5px;
+}
+
+.product-note {
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-3);
+  max-width: 36rem;
+}
+
+.orvia .status {
+  margin-top: var(--space-3);
+  max-width: 28rem;
+  width: auto;
+}
+
+.work-sheet {
+  background: var(--color-panel-light);
+  border: 1px solid var(--color-border);
+  padding: 1.5rem 1.4rem 1.2rem;
+}
+
+.work-sheet-label {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.work-sheet-title {
+  font-size: 1.35rem;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+
+.work-sheet-steps {
+  margin: 0;
+  padding: 0;
+}
+
+.work-sheet-steps li {
+  align-items: baseline;
   border-top: 1px solid var(--color-border);
+  display: flex;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+}
+
+.work-sheet-steps span {
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.solution-list {
+  margin-top: var(--space-5);
+}
+
+.solution {
+  border-top: 1px solid var(--color-border);
+}
+
+.solution:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.solution summary {
+  align-items: baseline;
+  cursor: pointer;
+  display: grid;
+  gap: 0.8rem 1.2rem;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  list-style: none;
+  min-height: 48px;
+  padding: 1.2rem 0;
+}
+
+.solution summary::-webkit-details-marker {
+  display: none;
+}
+
+.solution summary:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.solution-index {
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.solution-name {
+  display: block;
   font-size: var(--font-size-md);
   font-weight: 300;
   letter-spacing: -0.03em;
-  line-height: 1.3;
-  padding: 1.15rem 0;
+  line-height: 1.2;
 }
 
-.service-list li:last-child {
-  border-bottom: 1px solid var(--color-border);
+.solution-local {
+  display: block;
+  font-size: var(--font-size-sm);
+  margin-top: 0.2rem;
+}
+
+.solution-toggle::before {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.solution[open] .solution-toggle::before {
+  content: "–";
+}
+
+.solution-body {
+  max-width: 38rem;
+  padding: 0 0 1.4rem;
+}
+
+.solution-body p {
+  margin-bottom: 0.9rem;
+}
+
+.solution-body ul {
+  margin: 0;
+  padding: 0;
+}
+
+.solution-body li {
+  padding: 0.28rem 0;
+}
+
+.solution-note {
+  margin-top: var(--space-4);
+  max-width: 36rem;
+}
+
+.footer-note {
+  font-size: var(--font-size-sm);
+  margin-top: 0.7rem;
+  max-width: 16rem;
 }
 
 .product-name {
@@ -58,22 +226,6 @@
 
 .product-copy + .status {
   margin-top: var(--space-4);
-}
-
-.studio-intro {
-  max-width: 40rem;
-}
-
-.studio-notes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin-top: var(--space-4);
-}
-
-.studio-notes li {
-  font-size: var(--font-size-sm);
-  font-weight: 600;
 }
 
 .principles {
@@ -142,6 +294,23 @@
 }
 
 @media (min-width: 801px) {
+  .orvia-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.62fr);
+  }
+
+  .solution-body {
+    padding-left: 3.6rem;
+  }
+
+  .capability-list {
+    columns: 2;
+    column-gap: var(--space-4);
+  }
+
+  .capability-list li {
+    break-inside: avoid;
+  }
+
   .principles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
