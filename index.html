@@ -10,6 +10,18 @@
     <title>Yanlai — Software empresarial, construido con criterio.</title>
     <script>
       document.documentElement.classList.add("js");
+      var hqMap = {
+        vestibulo: "vestibulo",
+        productos: "productos",
+        products: "productos",
+        soluciones: "soluciones",
+        solutions: "soluciones",
+        servicios: "soluciones",
+        estudio: "estudio",
+        contacto: "contacto"
+      };
+      var hqHash = (location.hash || "").replace("#", "");
+      document.documentElement.dataset.hq = hqMap[hqHash] || "vestibulo";
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.dataset.reducedMotion = "";
       }
@@ -44,7 +56,7 @@
     <link rel="stylesheet" href="css/hero.css?v=4.11" />
     <link rel="stylesheet" href="css/layers.css?v=4.11" />
     <link rel="stylesheet" href="css/home.css?v=4.13" />
-    <link rel="stylesheet" href="css/headquarters.css?v=4.15" />
+    <link rel="stylesheet" href="css/headquarters.css?v=4.19" />
 
     <script type="application/ld+json">
       {
@@ -164,10 +176,14 @@
         </div>
       </section>
 
-      <section class="lobby" id="vestibulo" aria-labelledby="vestibulo-heading">
+      <div class="hq-stage" id="sede">
+      <button class="hq-strip" type="button" hidden>
+        <span class="hq-strip-label">Vestíbulo</span>
+      </button>
+      <section class="lobby hq-panel" id="vestibulo" aria-labelledby="vestibulo-heading">
         <div class="container">
           <div class="lobby-head">
-            <h2 class="lobby-title" id="vestibulo-heading">Estudio de ingeniería de software para talleres de vehículos.</h2>
+            <h2 class="lobby-title" id="vestibulo-heading" tabindex="-1">Estudio de ingeniería de software para talleres de vehículos.</h2>
             <p class="lobby-lead">Cuatro espacios. Elige por dónde entrar.</p>
           </div>
           <div class="lobby-grid">
@@ -246,79 +262,104 @@
         </div>
       </section>
 
-      <section class="section section-products" id="productos" aria-labelledby="productos-heading">
-        <div class="container">
+      <section class="hq-panel hq-products" id="productos" aria-labelledby="productos-heading">
+        <div class="hq-inner">
           <div id="products"></div>
-          <p class="lobby-return"><a href="#vestibulo">‹ Vestíbulo</a></p>
-          <p class="kicker">Yanlai Products</p>
-          <h2 id="productos-heading">Productos propios.</h2>
-          <p class="section-lead">
-            Desarrollo, mantenimiento y comercialización de productos tecnológicos
-            propios. Hoy, ese trabajo es Orvia.
-          </p>
+          <button class="hq-back" type="button" data-go="vestibulo">‹ Vestíbulo</button>
+          <h2 id="productos-heading" tabindex="-1"><span class="hq-orvia">orvia<span class="wordmark-mark">.</span></span></h2>
+          <p class="hq-descriptor">Workshop Management Software</p>
+          <p class="hq-tagline">El taller, en orden.</p>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>En desarrollo. En preparación para un piloto de validación.</p>
+          <p class="hq-product-lead">Software de gestión integral para talleres de vehículos, diseñado para centralizar la actividad operativa y conectar los procesos de trabajo. Hoy, el producto propio en curso es Orvia.</p>
 
-          <div class="orvia-layout">
-            <article class="orvia" aria-labelledby="orvia-name">
-              <p class="orvia-descriptor">Workshop Management Software</p>
-              <h3 class="product-name" id="orvia-name">orvia<span class="wordmark-mark">.</span></h3>
-              <p class="product-line">El taller, en orden.</p>
-              <p class="product-copy">
-                Software de gestión integral para talleres de vehículos, diseñado
-                para centralizar la actividad operativa y conectar los procesos
-                de trabajo.
-              </p>
-              <p class="status"><span class="status-dot" aria-hidden="true"></span>En desarrollo. En preparación para un piloto de validación.</p>
-              <h4 class="capability-heading">Alcance en preparación</h4>
-              <ul class="capability-list">
-                <li>Recepción de vehículos</li>
-                <li>Órdenes de trabajo</li>
-                <li>Diagnósticos y presupuestos</li>
-                <li>Gestión de clientes y vehículos</li>
-                <li>Agenda y citas</li>
-                <li>Coordinación del equipo</li>
-                <li>Seguimiento de trabajos</li>
-                <li>Gestión operativa del taller</li>
-              </ul>
-              <p class="product-note">Este alcance describe el producto en preparación. No es una oferta comercial ni una lista de funciones terminadas.</p>
-            </article>
-
-            <div class="work-sheet" aria-hidden="true">
-              <p class="work-sheet-label">Ficha conceptual</p>
-              <p class="work-sheet-title">Orden de trabajo</p>
-              <ol class="work-sheet-steps">
-                <li><span>01</span>Recepción</li>
-                <li><span>02</span>Diagnóstico</li>
-                <li><span>03</span>Trabajo</li>
-                <li><span>04</span>Seguimiento</li>
-              </ol>
+          <div class="hq-window">
+            <div class="hq-window-side" role="group" aria-label="Módulos de Orvia">
+              <b>orvia<span class="wordmark-mark">.</span></b>
+              <button type="button" aria-pressed="true" data-module="0">Inicio</button>
+              <button type="button" aria-pressed="false" data-module="1">Recepción</button>
+              <button type="button" aria-pressed="false" data-module="2">Gestión</button>
+              <button type="button" aria-pressed="false" data-module="3">Agenda</button>
+            </div>
+            <div class="hq-window-stage" aria-hidden="true">
+              <div class="hq-module is-on" data-module-view="0">
+                <div class="hq-bar hq-bar-long"></div>
+                <div class="hq-bar hq-bar-mid"></div>
+                <div class="hq-module-cards">
+                  <div class="hq-box"><div class="hq-bar hq-bar-mid"></div><div class="hq-bar hq-bar-accent"></div></div>
+                  <div class="hq-box"><div class="hq-bar hq-bar-mid"></div><div class="hq-bar"></div></div>
+                  <div class="hq-box"><div class="hq-bar hq-bar-mid"></div><div class="hq-bar"></div></div>
+                </div>
+                <div class="hq-row"><i class="is-violet"></i><div class="hq-bar"></div><u></u></div>
+                <div class="hq-row"><i></i><div class="hq-bar"></div><u></u></div>
+                <div class="hq-row"><i></i><div class="hq-bar"></div><u></u></div>
+              </div>
+              <div class="hq-module" data-module-view="1">
+                <div class="hq-bar hq-bar-mid"></div>
+                <div class="hq-module-split">
+                  <div class="hq-box"><div class="hq-bar hq-bar-mid"></div><div class="hq-bar hq-bar-long"></div><div class="hq-bar hq-bar-mid"></div><div class="hq-bar hq-bar-long"></div></div>
+                  <div class="hq-box hq-box-dashed"></div>
+                </div>
+                <div class="hq-bar hq-bar-accent hq-bar-action"></div>
+              </div>
+              <div class="hq-module" data-module-view="2">
+                <div class="hq-bar hq-bar-mid"></div>
+                <div class="hq-row"><i class="is-violet"></i><div class="hq-bar"></div><u></u></div>
+                <div class="hq-row"><i></i><div class="hq-bar"></div><u></u></div>
+                <div class="hq-row"><i></i><div class="hq-bar"></div><u></u></div>
+                <div class="hq-row"><i class="is-violet"></i><div class="hq-bar"></div><u></u></div>
+                <div class="hq-row"><i></i><div class="hq-bar"></div><u></u></div>
+              </div>
+              <div class="hq-module" data-module-view="3">
+                <div class="hq-agenda" aria-hidden="true">
+                  <i></i><i class="is-stone"></i><i></i><i></i><i></i>
+                  <i class="is-violet"></i><i></i><i></i><i class="is-stone"></i><i></i>
+                  <i></i><i></i><i class="is-stone"></i><i></i><i></i>
+                  <i class="is-stone"></i><i></i><i></i><i class="is-violet"></i><i></i>
+                </div>
+              </div>
             </div>
           </div>
+          <p class="hq-module-copy" id="orvia-module-copy" aria-live="polite"></p>
+          <h3 class="capability-heading">Alcance en preparación</h3>
+          <ul class="capability-list">
+            <li>Recepción de vehículos</li>
+            <li>Órdenes de trabajo</li>
+            <li>Diagnósticos y presupuestos</li>
+            <li>Gestión de clientes y vehículos</li>
+            <li>Agenda y citas</li>
+            <li>Coordinación del equipo</li>
+            <li>Seguimiento de trabajos</li>
+            <li>Gestión operativa del taller</li>
+          </ul>
+          <p class="product-note">Este alcance describe el producto en preparación. No es una oferta comercial ni una lista de funciones terminadas.</p>
+          <p class="product-note">Representación conceptual. Las capturas reales de Orvia sustituirán esta vista cuando estén disponibles y autorizadas. Algunas pantallas siguen en diseño.</p>
         </div>
       </section>
 
-      <section class="section section-solutions" id="soluciones" aria-labelledby="soluciones-heading">
-        <div class="container">
+      <section class="hq-panel hq-solutions" id="soluciones" aria-labelledby="soluciones-heading">
+        <div class="hq-inner">
           <div id="servicios"></div>
           <div id="solutions"></div>
-          <p class="lobby-return"><a href="#vestibulo">‹ Vestíbulo</a></p>
-          <p class="kicker">Yanlai Solutions</p>
-          <h2 id="soluciones-heading">Soluciones para talleres.</h2>
-          <p class="section-lead">
-            Tres líneas de trabajo para talleres de vehículos. El alcance de
-            cada encargo se acuerda con el estudio.
-          </p>
-
-          <div class="solution-list">
-            <details class="solution">
-              <summary>
-                <span class="solution-index">01</span>
-                <span class="solution-names">
-                  <span class="solution-name">Web</span>
-                  <span class="solution-local">Desarrollo web para talleres</span>
-                </span>
-                <span class="solution-toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="solution-body">
+          <button class="hq-back" type="button" data-go="vestibulo">‹ Vestíbulo</button>
+          <h2 id="soluciones-heading" tabindex="-1">Solutions: tecnología a medida del taller.</h2>
+          <p class="hq-sol-intro">Tres líneas de trabajo para talleres de vehículos. El alcance de cada encargo se acuerda con el estudio.</p>
+          <div class="hq-sol-grid">
+            <div>
+              <div class="hq-sol-list" role="group" aria-label="Servicios">
+                <button type="button" aria-pressed="true" data-solution="web">
+                  <strong>Web</strong>
+                  <span>Desarrollo web para talleres</span>
+                </button>
+                <button type="button" aria-pressed="false" data-solution="care">
+                  <strong>Care</strong>
+                  <span>Mantenimiento y soporte técnico</span>
+                </button>
+                <button type="button" aria-pressed="false" data-solution="auto">
+                  <strong>Automation</strong>
+                  <span>Automatización de procesos</span>
+                </button>
+              </div>
+              <div class="hq-sol-detail is-on" data-solution-detail="web">
                 <p>Desarrollamos páginas web profesionales adaptadas a las necesidades de tu taller.</p>
                 <ul>
                   <li>Landing pages con contacto o reservas</li>
@@ -328,18 +369,7 @@
                   <li>Proyectos web avanzados bajo presupuesto</li>
                 </ul>
               </div>
-            </details>
-
-            <details class="solution">
-              <summary>
-                <span class="solution-index">02</span>
-                <span class="solution-names">
-                  <span class="solution-name">Care</span>
-                  <span class="solution-local">Mantenimiento y soporte técnico</span>
-                </span>
-                <span class="solution-toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="solution-body">
+              <div class="hq-sol-detail" data-solution-detail="care">
                 <p>Nos ocupamos del mantenimiento de tu tecnología para que puedas centrarte en tu taller.</p>
                 <ul>
                   <li>Mantenimiento técnico</li>
@@ -349,18 +379,7 @@
                   <li>Modificaciones y mejoras funcionales</li>
                 </ul>
               </div>
-            </details>
-
-            <details class="solution">
-              <summary>
-                <span class="solution-index">03</span>
-                <span class="solution-names">
-                  <span class="solution-name">Automation</span>
-                  <span class="solution-local">Automatización de procesos</span>
-                </span>
-                <span class="solution-toggle" aria-hidden="true"></span>
-              </summary>
-              <div class="solution-body">
+              <div class="hq-sol-detail" data-solution-detail="auto">
                 <p>Simplificamos las tareas repetitivas de tu taller mediante soluciones digitales conectadas.</p>
                 <ul>
                   <li>Recordatorios y notificaciones</li>
@@ -370,51 +389,103 @@
                   <li>Mantenimiento y ajustes de automatizaciones</li>
                 </ul>
               </div>
-            </details>
+            </div>
+            <div class="hq-sol-stage" aria-hidden="true">
+              <svg viewBox="0 0 440 440" fill="none" stroke="#202120" stroke-width="1.4">
+                <g data-graphic="web" class="is-on">
+                  <rect class="hq-layer" style="--shift: -60px" x="70" y="60" width="300" height="60" fill="#E4E2DC" />
+                  <rect class="hq-layer" style="--shift: -20px" x="70" y="132" width="300" height="60" fill="#E4E2DC" />
+                  <rect class="hq-layer" style="--shift: 20px" x="70" y="204" width="140" height="150" fill="#E4E2DC" />
+                  <rect class="hq-layer" style="--shift: 60px" x="222" y="204" width="148" height="150" fill="#E4E2DC" />
+                  <rect class="hq-layer" style="--shift: -30px" x="90" y="82" width="90" height="16" fill="#6745BC" stroke="none" />
+                </g>
+                <g data-graphic="care">
+                  <circle class="hq-ring" cx="220" cy="220" r="170" stroke-dasharray="2 8" />
+                  <g class="hq-rotor">
+                    <circle class="hq-ring" cx="220" cy="220" r="130" stroke-dasharray="120 20 40 20" />
+                  </g>
+                  <circle class="hq-ring" cx="220" cy="220" r="86" />
+                  <circle class="hq-ring" cx="220" cy="220" r="42" fill="#D1D0CB" />
+                  <circle cx="220" cy="220" r="9" fill="#6745BC" stroke="none" />
+                </g>
+                <g data-graphic="auto">
+                  <path class="hq-route" pathLength="1" d="M70 330L170 170L300 240L350 90" />
+                  <path class="hq-route" pathLength="1" d="M170 170L90 90M300 240L370 340" />
+                  <circle cx="70" cy="330" r="12" fill="#E4E2DC" />
+                  <circle cx="170" cy="170" r="12" fill="#E4E2DC" />
+                  <circle cx="300" cy="240" r="12" fill="#E4E2DC" />
+                  <circle cx="350" cy="90" r="12" fill="#E4E2DC" />
+                  <circle cx="90" cy="90" r="9" fill="#E4E2DC" />
+                  <circle cx="370" cy="340" r="9" fill="#E4E2DC" />
+                  <circle class="hq-mover" r="7" fill="#6745BC" stroke="none" />
+                </g>
+              </svg>
+            </div>
           </div>
           <p class="solution-note">¿Necesitas una solución diferente? Estudiamos las necesidades de tu taller.</p>
         </div>
       </section>
 
-      <section class="section section-studio" id="estudio" aria-labelledby="estudio-heading">
-        <div class="container">
-          <p class="lobby-return"><a href="#vestibulo">‹ Vestíbulo</a></p>
-          <p class="kicker">Estudio</p>
-          <h2 id="estudio-heading">Ingeniería con criterio de estudio.</h2>
-          <p class="section-lead">
-            Yanlai es un estudio independiente de ingeniería de software.
-            Diseña y construye productos propios. La interfaz y el sistema se
-            resuelven juntos: claro al usarlo, preciso en lo que hace y posible
-            de mantener cuando el trabajo cambia. El enfoque comercial actual
-            está en los talleres de vehículos.
-          </p>
-          <div class="principles">
-            <article>
-              <h3>Claridad</h3>
-              <p>Se queda solo lo que ayuda a entender el trabajo.</p>
-            </article>
-            <article>
-              <h3>Precisión</h3>
-              <p>Cada pieza responde a una función concreta.</p>
-            </article>
-            <article>
-              <h3>Mantenibilidad</h3>
-              <p>El sistema puede seguir creciendo sin empezar de cero.</p>
-            </article>
+      <section class="hq-panel hq-estudio" id="estudio" aria-labelledby="estudio-heading">
+        <div class="hq-inner">
+          <button class="hq-back" type="button" data-go="vestibulo">‹ Vestíbulo</button>
+          <h2 id="estudio-heading" tabindex="-1">Ingeniería de software, hecha con criterio.</h2>
+          <div class="hq-estudio-grid">
+            <div>
+              <p class="hq-estudio-lead">Yanlai es un estudio independiente de ingeniería de software. Diseña y construye productos propios. La interfaz y el sistema se resuelven juntos: claro al usarlo, preciso en lo que hace y posible de mantener cuando el trabajo cambia. El enfoque comercial actual está en los talleres de vehículos.</p>
+              <div class="hq-principles" role="group" aria-label="Principios">
+                <button type="button" aria-pressed="true" data-principle="0">
+                  <strong>Claridad</strong>
+                  <span>Se queda solo lo que ayuda a entender el trabajo.</span>
+                </button>
+                <button type="button" aria-pressed="false" data-principle="1">
+                  <strong>Precisión</strong>
+                  <span>Cada pieza responde a una función concreta.</span>
+                </button>
+                <button type="button" aria-pressed="false" data-principle="2">
+                  <strong>Mantenibilidad</strong>
+                  <span>El sistema puede seguir creciendo sin empezar de cero.</span>
+                </button>
+              </div>
+              <p class="hq-estudio-now">Hoy el producto propio en curso es Orvia.</p>
+            </div>
+            <svg viewBox="0 0 500 500" aria-hidden="true">
+              <g class="hq-figure is-on">
+                <circle cx="170" cy="200" r="130" />
+                <path d="M10 200H350" />
+                <circle class="hq-figure-mark" cx="300" cy="154" r="6" />
+              </g>
+              <g class="hq-figure">
+                <circle cx="340" cy="340" r="100" stroke-dasharray="1 7" />
+                <circle cx="340" cy="340" r="62" />
+                <path d="M220 340H460M340 220V460" />
+                <circle class="hq-figure-mark" cx="340" cy="278" r="6" />
+              </g>
+              <g class="hq-figure">
+                <rect x="270" y="30" width="190" height="20" />
+                <rect x="290" y="62" width="170" height="20" />
+                <rect class="hq-figure-mark" x="270" y="94" width="130" height="20" />
+                <rect x="310" y="126" width="150" height="20" />
+              </g>
+            </svg>
           </div>
-          <p class="studio-vision">Hoy el producto propio en curso es Orvia.</p>
         </div>
       </section>
 
-      <section class="section section-contact" id="contacto" aria-labelledby="contacto-heading">
-        <div class="container">
-          <p class="lobby-return"><a href="#vestibulo">‹ Vestíbulo</a></p>
-          <p class="kicker">Contacto</p>
-          <h2 id="contacto-heading">Hablemos.</h2>
-          <p class="section-lead">Una primera conversación, sin coste, para conocer las necesidades de tu taller.</p>
-          <a class="contact-email" href="mailto:hello@yanlaihq.com">hello@yanlaihq.com</a>
+      <section class="hq-panel hq-contact" id="contacto" aria-labelledby="contacto-heading">
+        <div class="hq-inner hq-contact-inner">
+          <button class="hq-back" type="button" data-go="vestibulo">‹ Vestíbulo</button>
+          <h2 id="contacto-heading" tabindex="-1">Let’s build<span class="wordmark-mark">.</span></h2>
+          <p>Una primera conversación, sin coste, para conocer las necesidades de tu taller.</p>
+          <div class="hq-contact-actions">
+            <a class="hq-mail" href="mailto:hello@yanlaihq.com">hello@yanlaihq.com</a>
+            <button class="hq-copy" type="button">Copiar correo</button>
+          </div>
+          <p class="hq-copy-status" role="status"></p>
+          <div class="hq-sphere" aria-hidden="true"></div>
         </div>
       </section>
+      </div>
     </main>
 
     <footer class="site-footer">
@@ -441,6 +512,6 @@
       </div>
     </footer>
 
-    <script type="module" src="js/main.js?v=4.14"></script>
+    <script type="module" src="js/main.js?v=4.19"></script>
   </body>
 </html>
