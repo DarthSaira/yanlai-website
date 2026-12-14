@@ -9,7 +9,7 @@
     />
     <title>Yanlai — Software empresarial, construido con criterio.</title>
     <link rel="canonical" href="https://yanlaihq.com/" />
-    <meta name="theme-color" content="#F4F2ED" />
+    <meta name="theme-color" content="#1A1B1A" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
@@ -32,10 +32,12 @@
     <link rel="preload" href="assets/fonts/manrope-latin-300.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope-latin-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/manrope-latin-600.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/tokens.css?v=4.0" />
-    <link rel="stylesheet" href="css/base.css?v=4.0" />
-    <link rel="stylesheet" href="css/header.css?v=4.0" />
-    <link rel="stylesheet" href="css/home.css?v=4.0" />
+    <link rel="stylesheet" href="css/tokens.css?v=4.2" />
+    <link rel="stylesheet" href="css/base.css?v=4.2" />
+    <link rel="stylesheet" href="css/header.css?v=4.2" />
+    <link rel="stylesheet" href="css/hero.css?v=4.2" />
+    <link rel="stylesheet" href="css/layers.css?v=4.3" />
+    <link rel="stylesheet" href="css/home.css?v=4.2" />
 
     <script type="application/ld+json">
       {
@@ -49,7 +51,7 @@
     </script>
   </head>
 
-  <body id="top">
+  <body id="top" data-scene="separated">
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
     <header class="site-header">
@@ -80,14 +82,66 @@
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-heading">
-        <div class="container hero-copy">
-          <h1 id="hero-heading">Software empresarial, construido con criterio.</h1>
-          <p>
-            Yanlai es un estudio independiente de ingeniería de software.
-            Desarrollamos sistemas a medida para empresas y productos propios.
-          </p>
-          <a class="button" href="#contacto">Hablar con Yanlai</a>
-          <p class="status"><span class="status-dot" aria-hidden="true"></span>orvia<span class="wordmark-mark">.</span> está en desarrollo</p>
+        <div class="hero-ambient" aria-hidden="true"></div>
+        <div class="container hero-layout">
+          <div class="hero-copy">
+            <div class="hero-message hero-message-separated">
+              <h1 id="hero-heading">Software empresarial, construido con criterio.</h1>
+              <p class="hero-lead">
+                Yanlai es un estudio independiente de ingeniería de software.
+                Desarrollamos sistemas a medida para empresas y productos propios.
+              </p>
+            </div>
+            <div class="hero-message hero-message-assembled">
+              <p class="hero-assembled-title">Capas separadas, un solo sistema.</p>
+              <p class="hero-lead">
+                Así trabajamos: cada pieza con su función, ensambladas para que
+                la empresa lo vea como una sola herramienta.
+              </p>
+            </div>
+            <a class="button" href="#contacto">Hablar con Yanlai</a>
+            <p class="status"><span class="status-dot" aria-hidden="true"></span>orvia<span class="wordmark-mark">.</span> está en desarrollo</p>
+          </div>
+
+          <div class="scene" aria-hidden="true">
+            <div class="scene-tilt">
+              <div class="scene-window">
+                <div class="panel panel-nav">
+                  <strong>orvia<span class="wordmark-mark">.</span></strong>
+                  <ul class="panel-list">
+                    <li>Panel de operaciones</li>
+                    <li>Recepción</li>
+                    <li>Órdenes</li>
+                    <li>Agenda</li>
+                    <li>Clientes</li>
+                    <li>Vehículos</li>
+                    <li>Equipo</li>
+                  </ul>
+                </div>
+                <div class="panel panel-orders">
+                  <strong>Órdenes de reparación</strong>
+                  <span class="bar"></span>
+                  <span class="bar bar-short"></span>
+                  <span class="bar bar-accent"></span>
+                  <span class="bar bar-short"></span>
+                </div>
+                <div class="panel panel-agenda">
+                  <strong>Agenda</strong>
+                  <div class="agenda-grid">
+                    <span></span>
+                    <span></span>
+                    <span class="is-mark"></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="scene-sphere"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -190,6 +244,6 @@
       </div>
     </footer>
 
-    <script type="module" src="js/main.js?v=4.0"></script>
+    <script type="module" src="js/main.js?v=4.2"></script>
   </body>
 </html>

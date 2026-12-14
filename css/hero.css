@@ -1,0 +1,133 @@
+.hero {
+  background: var(--color-hero-dark);
+  color: var(--color-text-inverse);
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  position: relative;
+}
+
+.hero-ambient {
+  background:
+    radial-gradient(46vmax 46vmax at 10% 0%, rgba(50, 49, 46, 0.95), transparent 70%),
+    radial-gradient(40vmax 40vmax at 96% 108%, rgba(43, 36, 70, 0.9), transparent 68%);
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.hero-layout {
+  align-items: center;
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  position: relative;
+}
+
+.hero-copy {
+  max-width: 38rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1,
+.hero-assembled-title {
+  font-size: var(--font-size-heading);
+  font-weight: 300;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin-bottom: var(--space-3);
+  max-width: 14ch;
+}
+
+.hero-lead {
+  color: var(--color-text-secondary-inverse);
+  margin-bottom: var(--space-4);
+  max-width: 34rem;
+}
+
+.hero .status {
+  color: var(--color-text-secondary-inverse);
+  margin-top: var(--space-4);
+}
+
+body[data-scene="separated"] .hero :focus-visible {
+  outline-color: var(--color-focus-inverse);
+}
+
+body[data-scene="separated"] .hero-message-assembled,
+body[data-scene="assembled"] .hero-message-separated {
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+body[data-scene="assembled"] .hero {
+  background: var(--color-ivory);
+  color: var(--color-carbon);
+}
+
+body[data-scene="assembled"] .hero-ambient {
+  opacity: 0;
+}
+
+body[data-scene="assembled"] .hero-lead,
+body[data-scene="assembled"] .hero .status {
+  color: var(--color-text);
+}
+
+body[data-scene="assembled"] .hero .button {
+  background: var(--color-carbon);
+  border-color: var(--color-carbon);
+  color: var(--color-ivory);
+}
+
+body[data-scene="assembled"] .hero .button:hover {
+  background: var(--color-violet);
+  border-color: var(--color-violet);
+  color: var(--color-ivory);
+}
+
+@media (max-width: 800px) {
+  .hero {
+    padding: 1.25rem 0 1.75rem;
+  }
+
+  .hero-layout {
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero h1,
+  .hero-assembled-title {
+    margin-bottom: 0.85rem;
+  }
+
+  .hero-lead {
+    margin-bottom: 1.15rem;
+  }
+
+  .hero .status {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    padding: 1.25rem 0;
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(220px, 0.95fr);
+  }
+
+  .hero h1,
+  .hero-assembled-title {
+    font-size: clamp(1.7rem, 4.2vh, 2.6rem);
+  }
+}

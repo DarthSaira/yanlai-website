@@ -173,3 +173,59 @@ button.wordmark {
     letter-spacing: 0.16em;
   }
 }
+
+body[data-scene="separated"] .site-header {
+  background: var(--color-hero-dark);
+  border-bottom-color: rgba(244, 242, 237, 0.12);
+  color: var(--color-text-inverse);
+}
+
+body[data-scene="separated"] .site-header :focus-visible {
+  outline-color: var(--color-focus-inverse);
+}
+
+body[data-scene="separated"] .main-navigation a:hover {
+  color: var(--color-ivory);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+body[data-scene="separated"] .main-navigation.is-open {
+  background: var(--color-hero-dark);
+  border-bottom-color: rgba(244, 242, 237, 0.12);
+}
+
+body[data-scene="separated"] .main-navigation.is-open a {
+  border-bottom-color: rgba(244, 242, 237, 0.12);
+  color: var(--color-ivory);
+}
+
+.revision-bar {
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-soft);
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  color: var(--color-carbon);
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  z-index: var(--depth-revision);
+}
+
+.revision-bar button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 0.8rem;
+}
+
+.revision-bar button[aria-pressed="true"] {
+  background: var(--color-carbon);
+  color: var(--color-ivory);
+}

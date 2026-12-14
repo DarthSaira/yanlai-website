@@ -103,4 +103,18 @@
 
   --depth-header: 20;
   --depth-menu: 19;
+  --depth-revision: 30;
+
+  /* Superficies de la escena. Siguen el prototipo para que claro y oscuro compartan geometría. */
+  --color-panel-dark: #2b2c2b;
+  --color-panel-dark-nav: #232423;
+  --color-panel-light: #fbfaf7;
+  --color-panel-light-nav: #ece9e2;
+  --color-sphere-highlight: #a48ce6;
+  --color-sphere-shade: #412a82;
+
+  /* Separación de las capas. 1 = estado A. 0 = estado B. La etapa de movimiento interpolará este valor. */
+  --scene-g: 1;
+  --scene-rx: 10deg;
+  --scene-ry: -16deg;
 }
