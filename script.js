@@ -102,3 +102,25 @@ if (document.documentElement.classList.contains("logo-intro")) {
 
   window.setTimeout(clearLogoIntro, 1500);
 }
+
+const atelierArt = document.querySelector(".atelier-art");
+
+if (
+  atelierArt &&
+  !prefersReducedMotion &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches
+) {
+  const atelier = atelierArt.closest(".atelier");
+
+  atelier.addEventListener("pointermove", (event) => {
+    const bounds = atelier.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+    atelierArt.style.transform = `translate3d(${(x * 12).toFixed(2)}px, ${(y * 8).toFixed(2)}px, 0)`;
+  });
+
+  atelier.addEventListener("pointerleave", () => {
+    atelierArt.style.transform = "";
+  });
+}
