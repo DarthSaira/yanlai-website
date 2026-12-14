@@ -29,7 +29,8 @@
   z-index: 1;
 }
 
-.hero-layer-light {
+.hero-layer-light,
+.button-label-light {
   display: none;
 }
 
@@ -41,19 +42,19 @@
   position: absolute;
 }
 
-.hero h1,
+.hero-title,
 .hero-assembled-title {
   font-size: var(--font-size-heading);
   font-weight: 300;
   letter-spacing: -0.045em;
   line-height: 1.05;
-  margin-bottom: var(--space-3);
+  margin: 0 0 var(--space-3);
   max-width: 14ch;
 }
 
 .hero-lead {
   color: var(--color-text-secondary-inverse);
-  margin-bottom: var(--space-4);
+  margin: 0 0 var(--space-4);
   max-width: 34rem;
 }
 
@@ -115,7 +116,7 @@ body[data-scene="assembled"] .hero .button:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero h1,
+  .hero-title,
   .hero-assembled-title {
     margin-bottom: 0.85rem;
   }
@@ -138,7 +139,7 @@ body[data-scene="assembled"] .hero .button:hover {
     grid-template-columns: minmax(0, 1.05fr) minmax(220px, 0.95fr);
   }
 
-  .hero h1,
+  .hero-title,
   .hero-assembled-title {
     font-size: clamp(1.7rem, 4.2vh, 2.6rem);
   }
@@ -146,8 +147,8 @@ body[data-scene="assembled"] .hero .button:hover {
 
 /*
   Escritorio con movimiento: escena sticky de 220svh.
-  El texto claro entra en p=0.08 y el oscuro empieza a salir en p=0.20.
-  El encabezado pasa a claro en p=0.55, cuando el círculo cubre el viewport.
+  Los dos mensajes se relevan dentro de la misma ventana entre p=0.18 y p=0.28.
+  El botón sigue el mismo círculo de luz, sin una transición de color aparte.
 */
 html.motion .hero {
   background: transparent;
@@ -197,7 +198,12 @@ html.motion .hero-layout {
 }
 
 html.motion .hero-copy {
+  z-index: auto;
+}
+
+html.motion .hero-message-slot {
   display: grid;
+  overflow: hidden;
 }
 
 html.motion .hero-copy .button,
@@ -218,17 +224,12 @@ html.motion .hero-message-assembled {
   width: auto;
 }
 
-html.motion .hero-layer-dark .hero-message-separated {
-  opacity: clamp(0, calc(1 - max(0, var(--p) - 0.2) * 4.2), 1);
+html.motion .hero-message-separated {
+  transform: translateY(calc(clamp(0, (var(--p) - 0.18) / 0.1, 1) * var(--swap-travel, 12rem) * -1));
 }
 
-html.motion .hero-layer-dark .hero-message-assembled,
-html.motion .hero-layer-light .hero-message-separated {
-  opacity: 0;
-}
-
-html.motion .hero-layer-light .hero-message-assembled {
-  opacity: clamp(0, calc((var(--p) - 0.08) * 3.6), 1);
+html.motion .hero-message-assembled {
+  transform: translateY(calc((1 - clamp(0, (var(--p) - 0.18) / 0.1, 1)) * var(--swap-travel, 12rem)));
 }
 
 html.motion .hero-layer-light .hero-lead,
@@ -236,19 +237,35 @@ html.motion .hero-layer-light .status {
   color: var(--color-text);
 }
 
-html.motion .hero-layer-light .button,
-html.motion .hero-layer-light .status {
-  display: none;
+html.motion .hero-layer-light .button {
+  visibility: hidden;
 }
 
-body.is-page-light .hero-layer-dark .button {
+html.motion .hero-layer-dark .button {
+  isolation: isolate;
+  position: relative;
+  transition: none;
+  z-index: 2;
+}
+
+html.motion .button-label-light {
+  align-items: center;
   background: var(--color-carbon);
-  border-color: var(--color-carbon);
+  clip-path: circle(calc(var(--p) * 160vmax) at var(--clip-x, -120vmax) var(--clip-y, 50%));
+  color: var(--color-ivory);
+  display: flex;
+  inset: -1px;
+  justify-content: center;
+  position: absolute;
+}
+
+html.motion .hero-layer-dark .button:hover .button-label-light {
+  background: var(--color-violet);
   color: var(--color-ivory);
 }
 
-body.is-page-light .hero-layer-dark .status {
-  color: var(--color-text);
+body.is-page-light .hero :focus-visible {
+  outline-color: var(--color-focus);
 }
 
 @media (max-width: 800px), (max-height: 520px) {
@@ -290,7 +307,80 @@ body.is-page-light .hero-layer-dark .status {
     width: 1px;
   }
 
-  html.motion .hero-layer-dark .hero-message-separated {
-    opacity: 1;
+  html.motion .hero-layer-dark .hero-message-separated,
+  html.motion .hero-message-assembled {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero,
+  .hero-sticky {
+    background: var(--color-ivory);
+    color: var(--color-carbon);
+  }
+
+  .hero-pin {
+    height: auto;
+    margin-top: 0;
+  }
+
+  .hero-sticky {
+    height: auto;
+    overflow: visible;
+    position: relative;
+  }
+
+  .hero-layer,
+  .hero-layout {
+    height: auto;
+    padding-top: 0;
+    position: relative;
+  }
+
+  .hero-layer-light,
+  .hero-ambient,
+  .hero-glow,
+  .button-label-light {
+    display: none;
+  }
+
+  .hero-lead,
+  .hero .status {
+    color: var(--color-text);
+  }
+
+  .hero .button {
+    background: var(--color-carbon);
+    border-color: var(--color-carbon);
+    color: var(--color-ivory);
+  }
+
+  .hero .button:hover {
+    background: var(--color-violet);
+    border-color: var(--color-violet);
+    color: var(--color-ivory);
+  }
+
+  .hero :focus-visible {
+    outline-color: var(--color-focus);
+  }
+
+  .scene {
+    --g: 0;
+    --panel-bg: var(--color-panel-light);
+    --panel-nav-bg: var(--color-panel-light-nav);
+    --panel-fg: var(--color-carbon);
+    --panel-shadow: 0 24px 36px -24px rgba(32, 33, 32, 0.45), inset 0 0 0 1px rgba(32, 33, 32, 0.1);
+    perspective: none;
+  }
+
+  .scene-tilt {
+    transform: none;
+  }
+
+  .scene-sphere {
+    box-shadow: 0 16px 24px -12px rgba(103, 69, 188, 0.45);
+    transform: translate(-50%, -50%);
   }
 }

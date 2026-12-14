@@ -175,3 +175,23 @@
     padding: 10px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    --g: 0;
+    --panel-bg: var(--color-panel-light);
+    --panel-nav-bg: var(--color-panel-light-nav);
+    --panel-fg: var(--color-carbon);
+    --panel-shadow: 0 24px 36px -24px rgba(32, 33, 32, 0.45), inset 0 0 0 1px rgba(32, 33, 32, 0.1);
+    perspective: none;
+  }
+
+  .scene-tilt {
+    transform: none;
+  }
+
+  .scene-sphere {
+    box-shadow: 0 16px 24px -12px rgba(103, 69, 188, 0.45);
+    transform: translate(-50%, -50%);
+  }
+}

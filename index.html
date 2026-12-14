@@ -40,9 +40,9 @@
     <link rel="preload" href="assets/fonts/manrope-latin-600.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/tokens.css?v=4.4" />
     <link rel="stylesheet" href="css/base.css?v=4.4" />
-    <link rel="stylesheet" href="css/header.css?v=4.4" />
-    <link rel="stylesheet" href="css/hero.css?v=4.8" />
-    <link rel="stylesheet" href="css/layers.css?v=4.4" />
+    <link rel="stylesheet" href="css/header.css?v=4.9" />
+    <link rel="stylesheet" href="css/hero.css?v=4.11" />
+    <link rel="stylesheet" href="css/layers.css?v=4.11" />
     <link rel="stylesheet" href="css/home.css?v=4.4" />
 
     <script type="application/ld+json">
@@ -95,21 +95,26 @@
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="container hero-layout">
           <div class="hero-copy">
-            <div class="hero-message hero-message-separated">
-              <h1 id="hero-heading">Software empresarial, construido con criterio.</h1>
-              <p class="hero-lead">
-                Yanlai es un estudio independiente de ingeniería de software.
-                Desarrollamos sistemas a medida para empresas y productos propios.
-              </p>
+            <div class="hero-message-slot">
+              <div class="hero-message hero-message-separated">
+                <h1 class="hero-title" id="hero-heading">Software empresarial, construido con criterio.</h1>
+                <p class="hero-lead">
+                  Yanlai es un estudio independiente de ingeniería de software.
+                  Desarrollamos sistemas a medida para empresas y productos propios.
+                </p>
+              </div>
+              <div class="hero-message hero-message-assembled">
+                <p class="hero-assembled-title">Capas separadas, un solo sistema.</p>
+                <p class="hero-lead">
+                  Así trabajamos: cada pieza con su función, ensambladas para que
+                  la empresa lo vea como una sola herramienta.
+                </p>
+              </div>
             </div>
-            <div class="hero-message hero-message-assembled">
-              <p class="hero-assembled-title">Capas separadas, un solo sistema.</p>
-              <p class="hero-lead">
-                Así trabajamos: cada pieza con su función, ensambladas para que
-                la empresa lo vea como una sola herramienta.
-              </p>
-            </div>
-            <a class="button" href="#contacto">Hablar con Yanlai</a>
+            <a class="button" href="#contacto">
+              <span class="button-label">Hablar con Yanlai</span>
+              <span class="button-label button-label-light" aria-hidden="true">Hablar con Yanlai</span>
+            </a>
             <p class="status"><span class="status-dot" aria-hidden="true"></span>orvia<span class="wordmark-mark">.</span> está en desarrollo</p>
           </div>
 
@@ -257,6 +262,6 @@
       </div>
     </footer>
 
-    <script type="module" src="js/main.js?v=4.8"></script>
+    <script type="module" src="js/main.js?v=4.11"></script>
   </body>
 </html>

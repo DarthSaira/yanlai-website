@@ -225,3 +225,30 @@ body.is-page-light .main-navigation.is-open a {
   color: var(--color-text);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  body[data-scene="separated"] .site-header {
+    background: var(--color-bg);
+    border-bottom-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  body[data-scene="separated"] .site-header :focus-visible {
+    outline-color: var(--color-focus);
+  }
+
+  body[data-scene="separated"] .main-navigation a:hover {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  body[data-scene="separated"] .main-navigation.is-open {
+    background: var(--color-bg);
+    border-bottom-color: var(--color-border);
+  }
+
+  body[data-scene="separated"] .main-navigation.is-open a {
+    border-bottom-color: var(--color-border);
+    color: var(--color-text);
+  }
+}
+

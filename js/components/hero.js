@@ -29,25 +29,48 @@ export function initHero() {
     if (enabled) {
       lightScene = lightScene || mountLightLayer(sticky, darkLayer);
       ensureWatch();
+      measureSwap();
       publishProgress();
       return;
     }
 
     document.body.classList.remove("is-page-light");
     headerLight = false;
+    pin.style.removeProperty("--p");
+    pin.style.removeProperty("--scene-g");
+    pin.style.removeProperty("--scene-rx");
+    pin.style.removeProperty("--scene-ry");
+    unbindPointer();
+    unbindPointer = () => {};
     stop();
   };
 
   const ensureWatch = () => {
-    if (watching) {
-      return;
+    if (!watching) {
+      watching = watchScene(pin, publishProgress);
     }
 
-    watching = watchScene(pin, publishProgress);
-
+    unbindPointer();
     if (canTilt() && !prefersReducedMotion()) {
       unbindPointer = bindTilt(sticky, tilt, schedule);
+    } else {
+      unbindPointer = () => {};
     }
+  };
+
+  const measureSwap = () => {
+    const messages = darkLayer.querySelectorAll(".hero-message");
+    const travel = Math.max(0, ...[...messages].map((node) => node.offsetHeight));
+    if (travel > 0) {
+      pin.style.setProperty("--swap-travel", `${travel}px`);
+    }
+  };
+
+  const placeClip = (element, origin) => {
+    const stickyRect = sticky.getBoundingClientRect();
+    const rect = element.getBoundingClientRect();
+    element.style.setProperty("--clip-x", `${(origin.x - (rect.left - stickyRect.left)).toFixed(1)}px`);
+    element.style.setProperty("--clip-y", `${(origin.y - (rect.top - stickyRect.top)).toFixed(1)}px`);
   };
 
   const publishProgress = () => {
@@ -65,6 +88,10 @@ export function initHero() {
     if (origin) {
       pin.style.setProperty("--ox", `${origin.x.toFixed(1)}px`);
       pin.style.setProperty("--oy", `${origin.y.toFixed(1)}px`);
+      const button = darkLayer.querySelector(".button");
+      if (button) {
+        placeClip(button, origin);
+      }
     }
 
     const nextLight = progress.p > HEADER_LIGHT_AT;
@@ -119,9 +146,18 @@ export function initHero() {
     publishProgress();
   };
 
+  const onResize = () => {
+    if (!document.documentElement.classList.contains("motion")) {
+      return;
+    }
+
+    measureSwap();
+    publishProgress();
+  };
+
   watchMotionSpace(applyMotionMode);
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
+  window.addEventListener("resize", onResize);
   window.addEventListener("pageshow", onScroll);
   applyMotionMode();
 
@@ -130,7 +166,7 @@ export function initHero() {
     unbindPointer();
     watching?.disconnect();
     window.removeEventListener("scroll", onScroll);
-    window.removeEventListener("resize", onScroll);
+    window.removeEventListener("resize", onResize);
     window.removeEventListener("pageshow", onScroll);
   };
 }
