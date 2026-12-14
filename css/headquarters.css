@@ -218,7 +218,7 @@
 
 @media (min-width: 901px) and (max-width: 1200px) {
   .lobby-card-contact h3 {
-    font-size: 1.15rem;
+    font-size: 1rem;
   }
 }
 
@@ -387,6 +387,13 @@ html.js .hq-panel.is-off-right {
 html.js .hq-stage.is-open .hq-panel.is-current .hq-inner,
 html.js .hq-stage.is-open .hq-panel.is-current .container {
   padding-left: calc(var(--hq-strip) + var(--page-padding));
+}
+
+@media (max-width: 900px) {
+  html.js .hq-stage.is-open .hq-panel.is-current .hq-inner,
+  html.js .hq-stage.is-open .hq-panel.is-current .container {
+    padding-left: calc(44px + var(--page-padding));
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -661,7 +668,7 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
 }
 
 .hq-sol-list strong {
-  color: color-mix(in srgb, var(--color-carbon) 55%, #e4e2dc);
+  color: color-mix(in srgb, var(--color-carbon) 68%, #e4e2dc);
   display: block;
   font-size: clamp(2rem, 4.4vw, 3.6rem);
   font-weight: 300;
@@ -931,9 +938,9 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
     offset-path: path("M70 330 L170 170 L300 240 L350 90");
   }
 
-  .hq-stage.is-paused .hq-rotor,
+  html.js .hq-stage.is-paused .hq-sol-stage g.is-on .hq-rotor,
+  html.js .hq-panel:not(.is-current) .hq-sol-stage g.is-on .hq-rotor,
   .hq-stage.is-paused .hq-mover,
-  html.js .hq-panel:not(.is-current) .hq-rotor,
   html.js .hq-panel:not(.is-current) .hq-mover,
   .hq-sol-stage g[data-graphic="auto"]:not(.is-on) .hq-mover {
     animation-play-state: paused;
@@ -993,6 +1000,12 @@ html.js .hq-stage.is-open .hq-panel.is-current .container {
   .hq-window-side button {
     flex: 0 0 auto;
     white-space: nowrap;
+  }
+
+  @media (max-width: 380px) {
+    .hq-window-side {
+      flex-wrap: wrap;
+    }
   }
 
   .hq-window-side b { display: none; }
