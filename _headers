@@ -1,7 +1,16 @@
-# Cloudflare Pages: keep HTML and CSS in sync after deploys.
+# Cloudflare Pages security and cache headers.
+# CSP script hashes cover LF (Pages) and CRLF (local Windows checkout).
+# JSON-LD is hashed because script-src applies to it.
+# style-src stays 'self': SVG shift values live in CSS, not inline styles.
+# HSTS omits includeSubDomains and preload until every host is verified.
 
 /*
   X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), clipboard-write=(self)
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-PVql3DXfG1ja6tjjU/lPJRmXLcJ0ZyfZvdWyKV0bjR8=' 'sha256-qzGoZJrErWSrelGhZlpksuMaZBRXl8afnyn2REYxc74=' 'sha256-nvwlV3S/k8kKmtc8yEJo8NyRYZXuWVS2x8i7uB512Ls=' 'sha256-VYT92c5ocxb1y+QY3QUapEs4qpi+tdjN857tQtq0dZs='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
 
 /
   Cache-Control: public, max-age=0, must-revalidate
