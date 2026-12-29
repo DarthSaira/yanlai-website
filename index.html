@@ -25,6 +25,12 @@
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.dataset.reducedMotion = "";
       }
+      if (
+        window.matchMedia("(min-width: 801px) and (min-height: 521px)").matches &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("motion");
+      }
     </script>
     <link rel="canonical" href="https://yanlaihq.com/" />
     <meta name="theme-color" content="#1A1B1A" />
