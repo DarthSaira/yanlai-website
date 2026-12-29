@@ -63,6 +63,10 @@
   margin-top: var(--space-4);
 }
 
+.hero .wordmark-mark {
+  color: var(--color-violet-light);
+}
+
 body[data-scene="separated"] .hero :focus-visible {
   outline-color: var(--color-focus-inverse);
 }
@@ -104,6 +108,11 @@ body[data-scene="assembled"] .hero .button:hover {
   background: var(--color-violet);
   border-color: var(--color-violet);
   color: var(--color-ivory);
+}
+
+body[data-scene="assembled"] .hero .wordmark-mark,
+html.motion .hero-layer-light .wordmark-mark {
+  color: var(--color-accent);
 }
 
 @media (max-width: 800px) {
@@ -360,6 +369,10 @@ body.is-page-light .hero :focus-visible {
     background: var(--color-violet);
     border-color: var(--color-violet);
     color: var(--color-ivory);
+  }
+
+  .hero .wordmark-mark {
+    color: var(--color-accent);
   }
 
   .hero :focus-visible {

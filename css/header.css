@@ -100,7 +100,7 @@ button.wordmark {
 .menu-button {
   background: transparent;
   border: 0;
-  color: var(--color-text);
+  color: inherit;
   cursor: pointer;
   display: none;
   height: 44px;
