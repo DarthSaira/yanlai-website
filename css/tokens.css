@@ -53,6 +53,8 @@
   --color-stone: #a39c91;
   --color-carbon: #202120;
   --color-violet: #6745bc;
+  /* Punto del logotipo sobre Carbon. 4.33:1 sobre Carbon: no sirve para texto normal. */
+  --color-violet-light: #9273d4;
   --color-hero-dark: #1a1b1a;
 
   /*

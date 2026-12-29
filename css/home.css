@@ -272,6 +272,10 @@
   gap: var(--space-4);
 }
 
+.footer-brand .brand-logo {
+  margin-bottom: var(--space-2);
+}
+
 .footer-links {
   display: flex;
   flex-wrap: wrap;
