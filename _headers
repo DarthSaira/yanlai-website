@@ -23,3 +23,20 @@
 
 /*.js
   Cache-Control: public, max-age=0, must-revalidate
+
+/favicon.ico
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/assets/fonts/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/assets/brand/*
+  Cache-Control: public, max-age=86400, must-revalidate
+
+# Preview and *.pages.dev hosts stay out of search results.
+# The custom production domain is not matched by these rules.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
